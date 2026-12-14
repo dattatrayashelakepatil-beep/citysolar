@@ -8,31 +8,46 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const STAGE_COUNT = SOLAR_FLOW_STAGES.length;
+
 export function HowSolarWorksSection() {
   const [activeStage, setActiveStage] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [manualOverride, setManualOverride] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const progressRef = useRef(0);
+  const stageRef = useRef(0);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (reducedMotion || !gridRef.current) return;
 
+    // The animation only starts once the whole visualization grid is visible
+    // inside the viewport ('bottom bottom' = grid bottom meets viewport bottom),
+    // then the grid pins while scroll distance drives the six stages.
     const trigger = ScrollTrigger.create({
-      trigger: sectionRef.current,
-      start: 'top 20%',
-      end: 'bottom 80%',
-      scrub: 0.4,
+      trigger: gridRef.current,
+      start: 'bottom bottom',
+      end: () => `+=${window.innerWidth < 768 ? 1800 : 2600}`,
+      pin: true,
+      pinSpacing: true,
+      anticipatePin: 1,
       onUpdate: (self) => {
         if (manualOverride) return;
         const p = Math.min(1, Math.max(0, self.progress));
+        progressRef.current = p;
         setScrollProgress(p);
-        const idx = Math.min(
-          SOLAR_FLOW_STAGES.length - 1,
-          Math.floor(p * SOLAR_FLOW_STAGES.length),
-        );
-        setActiveStage(idx);
+        if (progressBarRef.current) {
+          progressBarRef.current.style.width = `${Math.max(4, p * 100)}%`;
+        }
+        const idx = Math.min(STAGE_COUNT - 1, Math.floor(p * STAGE_COUNT));
+        if (idx !== stageRef.current) {
+          stageRef.current = idx;
+          setActiveStage(idx);
+        }
       },
     });
 
@@ -48,7 +63,10 @@ export function HowSolarWorksSection() {
   const handleSelectStage = (idx: number) => {
     setManualOverride(true);
     setActiveStage(idx);
-    setScrollProgress(idx / (SOLAR_FLOW_STAGES.length - 1));
+    stageRef.current = idx;
+    const p = idx / (STAGE_COUNT - 1);
+    progressRef.current = p;
+    setScrollProgress(p);
   };
 
   return (
@@ -73,8 +91,8 @@ export function HowSolarWorksSection() {
           </div>
           <div className="flex flex-col items-start gap-2 lg:items-end">
             <p className="max-w-md text-sm leading-relaxed text-[#D7DFE5]/85 lg:text-right">
-              Scroll forward or reverse to scrub continuously through the six-stage energy circuit,
-              or select any stage to inspect it directly.
+              Keep scrolling once the full visualization is on screen to move through the six-stage
+              energy circuit, or select any stage to inspect it directly.
             </p>
             {manualOverride && (
               <button
@@ -91,19 +109,23 @@ export function HowSolarWorksSection() {
         {/* Continuous Progress Bar */}
         <div className="mt-10 h-[2px] w-full bg-white/12">
           <div
+            ref={progressBarRef}
             className="h-full bg-[#F0643B] transition-[width] duration-150"
             style={{ width: `${Math.max(4, scrollProgress * 100)}%` }}
           />
         </div>
 
-        {/* Interactive Split: 3D Energy Flow + 6-Stage Rail */}
-        <div className="mt-6 grid grid-cols-1 gap-0 border border-white/15 bg-[#0D1B2A] lg:grid-cols-12">
-          {/* 3D Interactive Diorama */}
+        {/* Pinned Interactive Split: Video Scrub + 6-Stage Rail */}
+        <div
+          ref={gridRef}
+          className="mt-6 grid grid-cols-1 gap-0 border border-white/15 bg-[#0D1B2A] lg:grid-cols-12"
+        >
+          {/* Scrubbed Video / 3D Fallback */}
           <div className="flex flex-col lg:col-span-7">
-            <div className="min-h-[420px] flex-1 lg:min-h-[540px]">
+            <div className="h-[32vh] min-h-[220px] flex-1 lg:h-auto lg:min-h-[540px]">
               {!reducedMotion && !videoFailed ? (
                 <SixStageVideoScrub
-                  scrollProgress={scrollProgress}
+                  progressRef={progressRef}
                   onUnavailable={handleVideoUnavailable}
                 />
               ) : (
@@ -116,7 +138,7 @@ export function HowSolarWorksSection() {
             </div>
 
             {/* Active Stage Readout Strip */}
-            <div className="border-t border-white/12 bg-[#14263A] px-6 py-5">
+            <div className="border-t border-white/12 bg-[#14263A] px-5 py-4 lg:px-6 lg:py-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="font-mono-tech text-xs text-[#F3C969]">
                   Stage {currentStage.code} / 06 · {currentStage.shortLabel}
@@ -126,32 +148,31 @@ export function HowSolarWorksSection() {
                     type="button"
                     onClick={() =>
                       handleSelectStage(
-                        (activeStage - 1 + SOLAR_FLOW_STAGES.length) %
-                          SOLAR_FLOW_STAGES.length,
+                        (activeStage - 1 + STAGE_COUNT) % STAGE_COUNT,
                       )
                     }
-                    className="min-h-[36px] border border-white/20 px-3 py-1 font-mono-tech text-xs text-[#F5F3ED] transition-colors hover:border-[#F0643B]"
+                    className="min-h-[32px] border border-white/20 px-3 py-1 font-mono-tech text-xs text-[#F5F3ED] transition-colors hover:border-[#F0643B] lg:min-h-[36px]"
                   >
                     Previous
                   </button>
                   <button
                     type="button"
                     onClick={() =>
-                      handleSelectStage((activeStage + 1) % SOLAR_FLOW_STAGES.length)
+                      handleSelectStage((activeStage + 1) % STAGE_COUNT)
                     }
-                    className="min-h-[36px] bg-[#F0643B] px-3.5 py-1 font-mono-tech text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#d9542e]"
+                    className="min-h-[32px] bg-[#F0643B] px-3.5 py-1 font-mono-tech text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#d9542e] lg:min-h-[36px]"
                   >
                     Next Stage
                   </button>
                 </div>
               </div>
-              <h3 className="font-display mt-3 text-xl font-medium text-[#FFFFFF]">
+              <h3 className="font-display mt-2 text-lg font-medium text-[#FFFFFF] lg:mt-3 lg:text-xl">
                 {currentStage.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#D7DFE5]/90">
+              <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[#D7DFE5]/90 lg:mt-2 lg:line-clamp-none">
                 {currentStage.explanation}
               </p>
-              <p className="mt-2 font-mono-tech text-xs text-[#F3C969]/85">
+              <p className="mt-1.5 hidden font-mono-tech text-xs text-[#F3C969]/85 lg:mt-2 lg:block">
                 {currentStage.technicalNote}
               </p>
             </div>
@@ -172,7 +193,7 @@ export function HowSolarWorksSection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleSelectStage(idx)}
-                  className={`flex flex-1 flex-col justify-center border-l-2 px-6 py-5 text-left transition-colors ${
+                  className={`flex flex-1 flex-col justify-center border-l-2 px-4 py-2.5 text-left transition-colors lg:px-6 lg:py-5 ${
                     isActive
                       ? 'border-[#F0643B] bg-[#14263A]'
                       : 'border-transparent bg-transparent hover:bg-[#14263A]/60'
@@ -195,7 +216,7 @@ export function HowSolarWorksSection() {
                     </span>
                   </div>
                   <div
-                    className={`font-display mt-1.5 text-base font-medium ${
+                    className={`font-display mt-1 text-sm font-medium lg:mt-1.5 lg:text-base ${
                       isActive ? 'text-[#FFFFFF]' : 'text-[#D7DFE5]/80'
                     }`}
                   >

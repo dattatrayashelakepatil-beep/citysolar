@@ -3,16 +3,19 @@ import { useEffect, useRef, useState } from 'react';
 const VIDEO_SRC = '/videos/solar-six-stage.mp4';
 
 type SixStageVideoScrubProps = {
-  scrollProgress: number;
+  /** Mutable scroll progress shared with the ScrollTrigger, read every frame. */
+  progressRef: React.MutableRefObject<number>;
   onUnavailable: () => void;
 };
 
 /**
  * Scroll-scrubbed cinematic video for the six-stage energy flow.
- * currentTime is driven directly by scroll progress (forward and reverse);
- * the video never autoplays.
+ * A rAF loop eases currentTime toward the scroll target each frame, so both
+ * slow and fast scrolling stay smooth in forward and reverse. The video
+ * never autoplays. Re-encoded all-intra (keyframe per frame) for
+ * frame-accurate seeking.
  */
-export function SixStageVideoScrub({ scrollProgress, onUnavailable }: SixStageVideoScrubProps) {
+export function SixStageVideoScrub({ progressRef, onUnavailable }: SixStageVideoScrubProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [ready, setReady] = useState(false);
 
@@ -33,14 +36,27 @@ export function SixStageVideoScrub({ scrollProgress, onUnavailable }: SixStageVi
   }, [onUnavailable]);
 
   useEffect(() => {
+    if (!ready) return;
     const video = videoRef.current;
-    if (!video || video.readyState < 1) return;
-    const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 5;
-    const target = Math.min(0.999, Math.max(0, scrollProgress)) * duration;
-    if (Math.abs(video.currentTime - target) > 0.01) {
-      video.currentTime = target;
-    }
-  }, [scrollProgress, ready]);
+    if (!video) return;
+
+    let raf = 0;
+    const tick = () => {
+      if (video.duration > 0 && Number.isFinite(video.duration)) {
+        const target = Math.min(0.999, Math.max(0, progressRef.current)) * video.duration;
+        const diff = target - video.currentTime;
+        if (Math.abs(diff) < 0.004) {
+          video.currentTime = target;
+        } else {
+          video.currentTime += diff * 0.28;
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    return () => cancelAnimationFrame(raf);
+  }, [ready, progressRef]);
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#0D1B2A]">
