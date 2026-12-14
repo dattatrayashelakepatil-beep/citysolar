@@ -77,12 +77,12 @@ export function SolarSavingsCalculator({
     <section
       id="calculator"
       aria-labelledby="calculator-heading"
-      className="surface-obsidian py-24 lg:py-32"
+      className="surface-midnight py-24 lg:py-32"
     >
       <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
         {!compactHeading && (
           <div className="max-w-2xl">
-            <p className="font-mono-tech text-xs tracking-[0.16em] text-[#E9A943] uppercase">
+            <p className="font-mono-tech text-xs tracking-[0.16em] text-[#F0643B] uppercase">
               06. Savings Estimator
             </p>
             <h2
@@ -91,7 +91,7 @@ export function SolarSavingsCalculator({
             >
               Solar savings calculator.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#A6ACA7] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#D7DFE5] sm:text-base">
               Model indicative system sizing, investment range, and payback directly from
               your property profile—no registration required before viewing results.
             </p>
@@ -100,7 +100,7 @@ export function SolarSavingsCalculator({
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left: 4-Step Interactive Input Panel */}
-          <div className="flex flex-col justify-between border border-white/12 bg-[#141917] p-6 sm:p-8 lg:col-span-7">
+          <div className="flex flex-col justify-between border border-white/12 bg-[#0D1B2A] p-6 sm:p-8 lg:col-span-7">
             <div>
               {/* Step Progress Bar */}
               <div className="border-b border-white/10 pb-6">
@@ -116,10 +116,10 @@ export function SolarSavingsCalculator({
                         aria-current={active ? 'step' : undefined}
                         className={`flex flex-1 flex-col items-start border-t-2 pt-3 text-left transition-colors ${
                           active
-                            ? 'border-[#E9A943] text-[#FFFFFF]'
+                            ? 'border-[#F0643B] text-[#FFFFFF]'
                             : completed
-                              ? 'border-[#829186] text-[#F5F4EF]/85'
-                              : 'border-white/15 text-[#829186]'
+                              ? 'border-[#536373] text-[#F5F3ED]/85'
+                              : 'border-white/15 text-[#536373]'
                         }`}
                       >
                         <span className="font-mono-tech text-[11px]">
@@ -141,7 +141,7 @@ export function SolarSavingsCalculator({
                     <h3 className="font-display text-xl font-semibold text-[#FFFFFF]">
                       Step 1 — Select property type
                     </h3>
-                    <p className="mt-2 text-sm text-[#A6ACA7]">
+                    <p className="mt-2 text-sm text-[#D7DFE5]">
                       System architecture, tariff assumptions, and daytime load curves vary by sector.
                     </p>
                     <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -157,8 +157,8 @@ export function SolarSavingsCalculator({
                               aria-pressed={active}
                               className={`flex flex-col justify-between border p-5 text-left transition-colors ${
                                 active
-                                  ? 'border-[#E9A943] bg-[#E9A943]/12 text-[#FFFFFF]'
-                                  : 'border-white/15 bg-[#101412] text-[#A6ACA7] hover:border-white/35 hover:text-[#F5F4EF]'
+                                  ? 'border-[#F0643B] bg-[#F0643B]/12 text-[#FFFFFF]'
+                                  : 'border-white/15 bg-[#14263A] text-[#D7DFE5] hover:border-white/35 hover:text-[#F5F3ED]'
                               }`}
                             >
                               <div className="flex items-center justify-between">
@@ -166,10 +166,10 @@ export function SolarSavingsCalculator({
                                   {cfg.label}
                                 </span>
                                 {active && (
-                                  <Check className="h-4 w-4 text-[#E9A943]" aria-hidden="true" />
+                                  <Check className="h-4 w-4 text-[#F0643B]" aria-hidden="true" />
                                 )}
                               </div>
-                              <p className="mt-3 font-mono-tech text-[11px] text-[#829186]">
+                              <p className="mt-3 font-mono-tech text-[11px] text-[#536373]">
                                 Typical {cfg.minSystemKw}–{cfg.maxSystemKw} kW
                               </p>
                             </button>
@@ -185,11 +185,11 @@ export function SolarSavingsCalculator({
                     <h3 className="font-display text-xl font-semibold text-[#FFFFFF]">
                       Step 2 — Electricity usage
                     </h3>
-                    <p className="mt-2 text-sm text-[#A6ACA7]">
+                    <p className="mt-2 text-sm text-[#D7DFE5]">
                       Choose whether to enter your typical monthly electricity bill or metered monthly consumption in kWh.
                     </p>
 
-                    <div className="mt-5 inline-flex border border-white/15 bg-[#101412] p-1">
+                    <div className="mt-5 inline-flex border border-white/15 bg-[#14263A] p-1">
                       {(
                         [
                           { id: 'bill', label: 'Monthly Bill ($)' },
@@ -205,8 +205,8 @@ export function SolarSavingsCalculator({
                           aria-pressed={input.usageMode === mode.id}
                           className={`min-h-[38px] px-4 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                             input.usageMode === mode.id
-                              ? 'bg-[#E9A943] text-[#101412]'
-                              : 'text-[#A6ACA7] hover:text-[#F5F4EF]'
+                              ? 'bg-[#F0643B] text-[#FFFFFF]'
+                              : 'text-[#D7DFE5] hover:text-[#F5F3ED]'
                           }`}
                         >
                           {mode.label}
@@ -218,7 +218,7 @@ export function SolarSavingsCalculator({
                       <div className="mt-6">
                         <label
                           htmlFor="calc-monthly-bill"
-                          className="block font-mono-tech text-xs text-[#F5F4EF]"
+                          className="block font-mono-tech text-xs text-[#F5F3ED]"
                         >
                           Average monthly electricity bill ({CALCULATOR_CONFIG.currencyCode})
                         </label>
@@ -235,9 +235,9 @@ export function SolarSavingsCalculator({
                                 monthlyBill: Number(e.target.value),
                               }))
                             }
-                            className="w-full max-w-xs border border-white/20 bg-[#101412] px-4 py-3 font-mono-tech text-lg text-[#FFFFFF] focus:border-[#E9A943] focus:outline-none"
+                            className="w-full max-w-xs border border-white/20 bg-[#14263A] px-4 py-3 font-mono-tech text-lg text-[#FFFFFF] focus:border-[#F0643B] focus:outline-none"
                           />
-                          <span className="font-mono-tech text-xs text-[#829186]">
+                          <span className="font-mono-tech text-xs text-[#536373]">
                             Assumed tariff {CALCULATOR_CONFIG.currencySymbol}
                             {result.assumptionsUsed.tariffPerKwh}/kWh
                           </span>
@@ -247,7 +247,7 @@ export function SolarSavingsCalculator({
                       <div className="mt-6">
                         <label
                           htmlFor="calc-monthly-kwh"
-                          className="block font-mono-tech text-xs text-[#F5F4EF]"
+                          className="block font-mono-tech text-xs text-[#F5F3ED]"
                         >
                           Average monthly electricity consumption (kWh)
                         </label>
@@ -264,9 +264,9 @@ export function SolarSavingsCalculator({
                                 monthlyKwh: Number(e.target.value),
                               }))
                             }
-                            className="w-full max-w-xs border border-white/20 bg-[#101412] px-4 py-3 font-mono-tech text-lg text-[#FFFFFF] focus:border-[#E9A943] focus:outline-none"
+                            className="w-full max-w-xs border border-white/20 bg-[#14263A] px-4 py-3 font-mono-tech text-lg text-[#FFFFFF] focus:border-[#F0643B] focus:outline-none"
                           />
-                          <span className="font-mono-tech text-xs text-[#829186]">
+                          <span className="font-mono-tech text-xs text-[#536373]">
                             kWh / month
                           </span>
                         </div>
@@ -280,14 +280,14 @@ export function SolarSavingsCalculator({
                     <h3 className="font-display text-xl font-semibold text-[#FFFFFF]">
                       Step 3 — Property location
                     </h3>
-                    <p className="mt-2 text-sm text-[#A6ACA7]">
+                    <p className="mt-2 text-sm text-[#D7DFE5]">
                       Enter your city or postal code to match configured irradiance benchmarks. Unlisted locations default transparently to baseline assumptions.
                     </p>
 
                     <div className="mt-6">
                       <label
                         htmlFor="calc-location"
-                        className="block font-mono-tech text-xs text-[#F5F4EF]"
+                        className="block font-mono-tech text-xs text-[#F5F3ED]"
                       >
                         City or postal code
                       </label>
@@ -302,10 +302,10 @@ export function SolarSavingsCalculator({
                             locationQuery: e.target.value,
                           }))
                         }
-                        className="mt-2 w-full max-w-md border border-white/20 bg-[#101412] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#829186] focus:border-[#E9A943] focus:outline-none"
+                        className="mt-2 w-full max-w-md border border-white/20 bg-[#14263A] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#536373] focus:border-[#F0643B] focus:outline-none"
                       />
-                      <p className="mt-3 font-mono-tech text-xs text-[#829186]">
-                        Active solar profile: <span className="text-[#F5F4EF]">{result.locationProfileLabel}</span> (
+                      <p className="mt-3 font-mono-tech text-xs text-[#536373]">
+                        Active solar profile: <span className="text-[#F5F3ED]">{result.locationProfileLabel}</span> (
                         {result.assumptionsUsed.peakSunHoursPerDay} peak sun hrs/day)
                       </p>
                     </div>
@@ -317,7 +317,7 @@ export function SolarSavingsCalculator({
                     <h3 className="font-display text-xl font-semibold text-[#FFFFFF]">
                       Step 4 — Roof space & storage preference
                     </h3>
-                    <p className="mt-2 text-sm text-[#A6ACA7]">
+                    <p className="mt-2 text-sm text-[#D7DFE5]">
                       Approximate usable roof area helps verify whether available space limits array capacity.
                     </p>
 
@@ -325,7 +325,7 @@ export function SolarSavingsCalculator({
                       <div>
                         <label
                           htmlFor="calc-roof-area"
-                          className="block font-mono-tech text-xs text-[#F5F4EF]"
+                          className="block font-mono-tech text-xs text-[#F5F3ED]"
                         >
                           Approximate roof area (m²)
                         </label>
@@ -341,14 +341,14 @@ export function SolarSavingsCalculator({
                               roofAreaSqm: Number(e.target.value),
                             }))
                           }
-                          className="mt-2 w-full border border-white/20 bg-[#101412] px-4 py-3 font-mono-tech text-base text-[#FFFFFF] focus:border-[#E9A943] focus:outline-none"
+                          className="mt-2 w-full border border-white/20 bg-[#14263A] px-4 py-3 font-mono-tech text-base text-[#FFFFFF] focus:border-[#F0643B] focus:outline-none"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="calc-shading"
-                          className="block font-mono-tech text-xs text-[#F5F4EF]"
+                          className="block font-mono-tech text-xs text-[#F5F3ED]"
                         >
                           Daytime roof shading
                         </label>
@@ -361,7 +361,7 @@ export function SolarSavingsCalculator({
                               shading: e.target.value as ShadingLevel,
                             }))
                           }
-                          className="mt-2 w-full border border-white/20 bg-[#101412] px-4 py-3 text-sm text-[#FFFFFF] focus:border-[#E9A943] focus:outline-none"
+                          className="mt-2 w-full border border-white/20 bg-[#14263A] px-4 py-3 text-sm text-[#FFFFFF] focus:border-[#F0643B] focus:outline-none"
                         >
                           <option value="minimal">Minimal / unobstructed</option>
                           <option value="moderate">Moderate partial shading</option>
@@ -370,7 +370,7 @@ export function SolarSavingsCalculator({
                       </div>
                     </div>
 
-                    <div className="mt-6 border border-white/12 bg-[#101412] p-4">
+                    <div className="mt-6 border border-white/12 bg-[#14263A] p-4">
                       <label className="flex cursor-pointer items-start gap-3">
                         <input
                           type="checkbox"
@@ -381,13 +381,13 @@ export function SolarSavingsCalculator({
                               includeBattery: e.target.checked,
                             }))
                           }
-                          className="mt-1 h-4 w-4 accent-[#E9A943]"
+                          className="mt-1 h-4 w-4 accent-[#F0643B]"
                         />
                         <span>
                           <span className="block text-sm font-medium text-[#FFFFFF]">
                             Include modular LFP battery storage
                           </span>
-                          <span className="mt-0.5 block text-xs text-[#A6ACA7]">
+                          <span className="mt-0.5 block text-xs text-[#D7DFE5]">
                             Increases evening self-consumption and adds indicative backup storage investment.
                           </span>
                         </span>
@@ -404,13 +404,13 @@ export function SolarSavingsCalculator({
                 type="button"
                 disabled={step === 1}
                 onClick={() => setStep((s) => Math.max(1, s - 1))}
-                className="inline-flex min-h-[44px] items-center gap-2 border border-white/20 px-4 py-2 text-xs font-medium text-[#F5F4EF] transition-colors hover:border-white/45 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex min-h-[44px] items-center gap-2 border border-white/20 px-4 py-2 text-xs font-medium text-[#F5F3ED] transition-colors hover:border-white/45 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Previous
               </button>
 
-              <span className="font-mono-tech text-xs text-[#829186]">
+              <span className="font-mono-tech text-xs text-[#536373]">
                 Step 0{step} of 04
               </span>
 
@@ -418,7 +418,7 @@ export function SolarSavingsCalculator({
                 <button
                   type="button"
                   onClick={() => setStep((s) => Math.min(4, s + 1))}
-                  className="inline-flex min-h-[44px] items-center gap-2 bg-[#E9A943] px-5 py-2 text-xs font-semibold text-[#101412] transition-colors hover:bg-[#f0b95d]"
+                  className="inline-flex min-h-[44px] items-center gap-2 bg-[#F0643B] px-5 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#d9542e]"
                 >
                   Continue
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -436,7 +436,7 @@ export function SolarSavingsCalculator({
                     }));
                     setStep(1);
                   }}
-                  className="inline-flex min-h-[44px] items-center gap-2 border border-white/20 px-4 py-2 text-xs font-medium text-[#A6ACA7] transition-colors hover:border-white/50 hover:text-[#FFFFFF]"
+                  className="inline-flex min-h-[44px] items-center gap-2 border border-white/20 px-4 py-2 text-xs font-medium text-[#D7DFE5] transition-colors hover:border-white/50 hover:text-[#FFFFFF]"
                 >
                   Reset Inputs
                 </button>
@@ -446,24 +446,24 @@ export function SolarSavingsCalculator({
 
           {/* Right: Live Indicative Results Dashboard */}
           <div
-            className="flex flex-col justify-between border border-white/15 bg-[#101412] p-6 sm:p-8 lg:col-span-5"
+            className="flex flex-col justify-between border border-white/15 bg-[#14263A] p-6 sm:p-8 lg:col-span-5"
             aria-live="polite"
             data-testid="calculator-results"
           >
             <div>
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <span className="font-mono-tech text-xs text-[#E9A943] uppercase">
+                <span className="font-mono-tech text-xs text-[#F0643B] uppercase">
                   Indicative Estimate
                 </span>
-                <span className="font-mono-tech text-xs text-[#829186]">
+                <span className="font-mono-tech text-xs text-[#536373]">
                   {CALCULATOR_CONFIG.sectors[input.sector].label}
                 </span>
               </div>
 
               {!result.isValid ? (
-                <div className="mt-6 border border-[#E9A943]/40 bg-[#E9A943]/10 p-4 text-sm text-[#F5F4EF]">
+                <div className="mt-6 border border-[#F0643B]/40 bg-[#F0643B]/10 p-4 text-sm text-[#F5F3ED]">
                   <p className="font-medium">Adjust inputs to calculate an estimate:</p>
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#F5F4EF]/85">
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#F5F3ED]/85">
                     {result.validationErrors.map((err) => (
                       <li key={err}>{err}</li>
                     ))}
@@ -473,24 +473,24 @@ export function SolarSavingsCalculator({
                 <>
                   <div className="mt-6 grid grid-cols-2 gap-6 border-b border-white/10 pb-6">
                     <div>
-                      <p className="font-mono-tech text-[11px] text-[#829186]">
+                      <p className="font-mono-tech text-[11px] text-[#536373]">
                         Indicative Capacity
                       </p>
                       <p className="font-display tabular-nums-strict mt-1.5 text-3xl font-semibold text-[#FFFFFF]">
                         {result.indicativeCapacityKw} kW
                       </p>
-                      <p className="mt-1 font-mono-tech text-[11px] text-[#A6ACA7]">
+                      <p className="mt-1 font-mono-tech text-[11px] text-[#D7DFE5]">
                         ~{result.estimatedPanelCount} panels · {result.estimatedOffsetPercent}% load offset
                       </p>
                     </div>
                     <div>
-                      <p className="font-mono-tech text-[11px] text-[#829186]">
+                      <p className="font-mono-tech text-[11px] text-[#536373]">
                         Est. Payback Period
                       </p>
-                      <p className="font-display tabular-nums-strict mt-1.5 text-3xl font-semibold text-[#E9A943]">
+                      <p className="font-display tabular-nums-strict mt-1.5 text-3xl font-semibold text-[#F0643B]">
                         {result.estimatedPaybackYearsLow}–{result.estimatedPaybackYearsHigh} yrs
                       </p>
-                      <p className="mt-1 font-mono-tech text-[11px] text-[#A6ACA7]">
+                      <p className="mt-1 font-mono-tech text-[11px] text-[#D7DFE5]">
                         ~{result.estimatedAnnualCo2Tonnes} t CO₂/yr avoided
                       </p>
                     </div>
@@ -498,41 +498,41 @@ export function SolarSavingsCalculator({
 
                   <dl className="mt-5 divide-y divide-white/10 text-sm">
                     <div className="flex items-center justify-between py-3">
-                      <dt className="text-[#A6ACA7]">Estimated Installation Cost</dt>
+                      <dt className="text-[#D7DFE5]">Estimated Installation Cost</dt>
                       <dd className="font-mono-tech font-medium text-[#FFFFFF]">
                         {formatCurrency(result.estimatedCostLow)} –{' '}
                         {formatCurrency(result.estimatedCostHigh)}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between py-3">
-                      <dt className="text-[#A6ACA7]">Estimated Monthly Savings</dt>
-                      <dd className="font-mono-tech font-medium text-[#E9A943]">
+                      <dt className="text-[#D7DFE5]">Estimated Monthly Savings</dt>
+                      <dd className="font-mono-tech font-medium text-[#F0643B]">
                         {formatCurrency(result.estimatedMonthlySavings)} / mo
                       </dd>
                     </div>
                     <div className="flex items-center justify-between py-3">
-                      <dt className="text-[#A6ACA7]">Estimated Annual Savings</dt>
+                      <dt className="text-[#D7DFE5]">Estimated Annual Savings</dt>
                       <dd className="font-mono-tech font-medium text-[#FFFFFF]">
                         {formatCurrency(result.estimatedAnnualSavings)} / yr
                       </dd>
                     </div>
                     <div className="flex items-center justify-between py-3">
-                      <dt className="text-[#A6ACA7]">Estimated Annual Yield</dt>
-                      <dd className="font-mono-tech text-[#F5F4EF]">
+                      <dt className="text-[#D7DFE5]">Estimated Annual Yield</dt>
+                      <dd className="font-mono-tech text-[#F5F3ED]">
                         {result.estimatedAnnualGenerationKwh.toLocaleString('en-US')} kWh
                       </dd>
                     </div>
                   </dl>
 
                   {result.roofConstrained && (
-                    <p className="mt-4 border border-white/15 bg-[#19201d] px-3.5 py-2.5 text-xs text-[#F5F4EF]/85">
+                    <p className="mt-4 border border-white/15 bg-[#19201d] px-3.5 py-2.5 text-xs text-[#F5F3ED]/85">
                       System size is capped by the entered roof area ({input.roofAreaSqm} m²).
                       Higher-wattage modules or secondary roof planes can be evaluated during a site visit.
                     </p>
                   )}
 
                   {!result.locationMatched && (
-                    <p className="mt-3 text-xs text-[#A6ACA7]">
+                    <p className="mt-3 text-xs text-[#D7DFE5]">
                       Location-specific utility data was not matched; baseline irradiance ({result.assumptionsUsed.peakSunHoursPerDay} PSH/day) is applied. Request a site assessment for exact regional modelling.
                     </p>
                   )}
@@ -545,12 +545,12 @@ export function SolarSavingsCalculator({
                 type="button"
                 onClick={handleProceedToProposal}
                 disabled={!result.isValid}
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#E9A943] px-5 py-3 text-sm font-semibold text-[#101412] transition-colors hover:bg-[#f0b95d] disabled:opacity-40"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#F0643B] px-5 py-3 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#d9542e] disabled:opacity-40"
               >
                 Get My Solar Proposal
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
-              <p className="mt-4 text-[11px] leading-relaxed text-[#829186]">
+              <p className="mt-4 text-[11px] leading-relaxed text-[#536373]">
                 {CALCULATOR_CONFIG.disclaimer}
               </p>
             </div>

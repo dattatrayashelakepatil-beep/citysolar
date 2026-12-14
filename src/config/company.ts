@@ -54,11 +54,11 @@ export interface CompanyConfig {
  */
 export const COMPANY_CONFIG: CompanyConfig = {
   brandName: 'CITY SOLAR',
-  positioning: 'Architectural solar installation and modern energy solutions.',
-  brandMessage: 'A new perspective on energy.',
-  tagline: 'Power your world. Power your future.',
+  positioning: 'The intelligence of energy. Architectural solar and storage engineering.',
+  brandMessage: 'The intelligence of energy.',
+  tagline: 'Energy, reimagined.',
   description:
-    'Smarter energy solutions, thoughtfully designed around your home and business.',
+    'Intelligent solar solutions designed for modern homes and businesses.',
   supportedSectors: {
     residential: true,
     commercial: true,

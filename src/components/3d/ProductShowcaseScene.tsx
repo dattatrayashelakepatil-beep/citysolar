@@ -51,7 +51,7 @@ export function ProductShowcaseScene({ category, theme }: ProductShowcaseScenePr
 
     const textures = createArchitecturalTextures(renderer);
     const scene = new THREE.Scene();
-    const bgHex = theme === 'dark' ? '#141917' : '#eceae3';
+    const bgHex = theme === 'dark' ? '#14263A' : '#F5F3ED';
     scene.background = new THREE.Color(bgHex);
     scene.environment = envMap;
 
@@ -61,11 +61,11 @@ export function ProductShowcaseScene({ category, theme }: ProductShowcaseScenePr
       0.1,
       50,
     );
-    camera.position.set(3.2, 2.0, 4.4);
-    camera.lookAt(0, 0.25, 0);
+    camera.position.set(4.1, 2.5, 5.5);
+    camera.lookAt(0, 0.05, 0);
 
-    scene.add(new THREE.HemisphereLight('#f5f7f9', '#3a403c', 0.85));
-    const keyLight = new THREE.DirectionalLight('#fff1d6', 2.0);
+    scene.add(new THREE.HemisphereLight('#f5f7f9', '#3a403c', 0.55));
+    const keyLight = new THREE.DirectionalLight('#fff1d6', 1.25);
     keyLight.position.set(5, 7, 6);
     scene.add(keyLight);
     const rimLight = new THREE.DirectionalLight('#b4c7d6', 0.75);
@@ -83,7 +83,7 @@ export function ProductShowcaseScene({ category, theme }: ProductShowcaseScenePr
       }),
     );
     contactShadow.rotation.x = -Math.PI / 2;
-    contactShadow.position.set(0, -1.08, 0);
+    contactShadow.position.set(0, category === 'panels' ? -0.02 : -1.08, 0);
     scene.add(contactShadow);
 
     const modelGroup = new THREE.Group();
@@ -105,8 +105,8 @@ export function ProductShowcaseScene({ category, theme }: ProductShowcaseScenePr
       metalness: 0.32,
     });
     const amberMat = new THREE.MeshStandardMaterial({
-      color: '#e9a943',
-      emissive: '#e9a943',
+      color: '#F3C969',
+      emissive: '#F3C969',
       emissiveIntensity: 0.9,
       roughness: 0.2,
     });
@@ -114,27 +114,23 @@ export function ProductShowcaseScene({ category, theme }: ProductShowcaseScenePr
     if (category === 'panels') {
       // Composite multi-part monocrystalline solar module
       const panelPivot = new THREE.Group();
-      panelPivot.rotation.set(-0.32, 0.28, 0);
+      panelPivot.rotation.set(0.52, 0.28, 0);
+      panelPivot.scale.setScalar(0.86);
       modelGroup.add(panelPivot);
 
-      const frameOuter = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.08, 3.1), darkFrameMat);
+      const frameOuter = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.06, 3.1), darkFrameMat);
       panelPivot.add(frameOuter);
 
       const cellSurface = new THREE.Mesh(
         new THREE.PlaneGeometry(2.18, 2.98),
-        new THREE.MeshPhysicalMaterial({
+        new THREE.MeshBasicMaterial({
           color: '#ffffff',
           map: textures.solarCellMap,
-          bumpMap: textures.solarCellBump,
-          bumpScale: 0.01,
-          roughness: 0.14,
-          metalness: 0.26,
-          clearcoat: 0.95,
-          clearcoatRoughness: 0.1,
+          toneMapped: false,
         }),
       );
       cellSurface.rotation.x = -Math.PI / 2;
-      cellSurface.position.y = 0.044;
+      cellSurface.position.y = 0.045;
       panelPivot.add(cellSurface);
 
       // Rear structural cross-bars & junction box
@@ -339,7 +335,7 @@ export function ProductShowcaseScene({ category, theme }: ProductShowcaseScenePr
     return (
       <div
         className={`flex h-full min-h-[360px] w-full items-center justify-center p-10 ${
-          theme === 'dark' ? 'bg-[#151A17] text-[#F5F4EF]' : 'bg-[#EAE8E1] text-[#101412]'
+          theme === 'dark' ? 'bg-[#0D1B2A] text-[#F5F3ED]' : 'bg-[#F5F3ED] text-[#14263A]'
         }`}
       >
         <div className="text-center">
@@ -366,7 +362,7 @@ export function ProductShowcaseScene({ category, theme }: ProductShowcaseScenePr
       <div ref={mountRef} className="h-full w-full" aria-hidden="true" />
       <span
         className={`pointer-events-none absolute bottom-4 left-5 font-mono-tech text-[11px] tracking-wide ${
-          theme === 'dark' ? 'text-[#A6ACA7]' : 'text-[#252A27]/70'
+          theme === 'dark' ? 'text-[#D7DFE5]' : 'text-[#536373]'
         }`}
       >
         Drag horizontally to inspect 3D hardware

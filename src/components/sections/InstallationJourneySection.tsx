@@ -39,98 +39,95 @@ const JOURNEY_STEPS = [
 ];
 
 export function InstallationJourneySection() {
-  const lineRef = useRef<HTMLDivElement | null>(null);
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (reducedMotion || !lineRef.current || !sectionRef.current) return;
-
+    if (reducedMotion || !containerRef.current) return;
+    const cards = containerRef.current.querySelectorAll('[data-journey-step]');
     const anim = gsap.fromTo(
-      lineRef.current,
-      { scaleX: 0 },
+      cards,
+      { y: 18, opacity: 0 },
       {
-        scaleX: 1,
-        ease: 'none',
+        y: 0,
+        opacity: 1,
+        duration: 0.55,
+        stagger: 0.1,
+        ease: 'power2.out',
         scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 72%',
-          end: 'center 45%',
-          scrub: 0.4,
+          trigger: containerRef.current,
+          start: 'top 78%',
+          once: true,
         },
       },
     );
-
     return () => {
-      anim.scrollTrigger?.kill();
       anim.kill();
     };
   }, [reducedMotion]);
 
   return (
     <section
-      ref={sectionRef}
       id="journey"
       aria-labelledby="journey-heading"
-      className="surface-obsidian py-24 lg:py-32"
+      className="surface-midnight py-24 lg:py-32"
     >
       <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="font-mono-tech text-xs tracking-[0.16em] text-[#E9A943] uppercase">
-              04. Installation Journey
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6">
+            <p className="font-mono-tech text-xs tracking-[0.18em] text-[#F3C969] uppercase">
+              05. Installation Journey
             </p>
             <h2
               id="journey-heading"
-              className="font-display mt-3 text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#FFFFFF]"
+              className="font-display mt-3 text-[clamp(2rem,3.8vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.025em] text-[#FFFFFF]"
             >
-              From rooftop to power.
+              From rooftop survey to live power.
             </h2>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#A6ACA7] sm:text-base">
-              A disciplined four-stage engineering workflow designed to eliminate guesswork—from
-              initial roof inspection through final system commissioning.
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-[#D7DFE5]/85 sm:text-base">
+              A disciplined four-stage engineering workflow designed to eliminate guesswork, from
+              initial structural review through final grid commissioning.
             </p>
           </div>
-          <div className="overflow-hidden border border-white/10 lg:col-span-5">
-            <ArchitecturalImage
-              src={COMPANY_CONFIG.media.installationCraft}
-              alt="Precision dark anodized solar racking and monocrystalline modules over a standing-seam metal roof"
-              className="h-52 w-full object-cover"
-            />
+
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden border border-white/15">
+              <ArchitecturalImage
+                src={COMPANY_CONFIG.media.installationCraft}
+                alt="Precision solar installation engineering on a modern roof"
+                aspectClassName="aspect-[16/9]"
+              />
+            </div>
           </div>
         </div>
 
-        {/* Horizontal Progress Line (Desktop) */}
-        <div className="relative mt-16 hidden lg:block">
-          <div className="h-[1px] w-full bg-white/15" aria-hidden="true" />
-          <div
-            ref={lineRef}
-            className="absolute inset-y-0 left-0 h-[1.5px] w-full origin-left bg-[#E9A943]"
-            aria-hidden="true"
-          />
-        </div>
-
-        {/* 4 Stages: Horizontal Grid on Desktop, Vertical Connected Timeline on Mobile */}
-        <ol className="mt-10 grid grid-cols-1 gap-10 border-l border-white/15 pl-6 lg:mt-10 lg:grid-cols-4 lg:gap-8 lg:border-l-0 lg:pl-0">
+        <div
+          ref={containerRef}
+          className="mt-14 grid grid-cols-1 divide-y divide-white/12 border-y border-white/12 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
+        >
           {JOURNEY_STEPS.map((step) => (
-            <li key={step.number} className="relative flex flex-col justify-between">
+            <div
+              key={step.number}
+              data-journey-step
+              className="flex flex-col justify-between py-8 sm:px-6 lg:first:pl-0 lg:last:pr-0"
+            >
               <div>
-                <div className="font-display tabular-nums-strict text-4xl font-semibold text-[#E9A943] lg:text-5xl">
+                <span className="font-display text-4xl font-medium text-[#F0643B]">
                   {step.number}
-                </div>
-                <h3 className="font-display mt-4 text-xl font-semibold text-[#FFFFFF]">
+                </span>
+                <h3 className="font-display mt-4 text-xl font-medium text-[#FFFFFF]">
                   {step.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#A6ACA7]">
+                <p className="mt-3 text-sm leading-relaxed text-[#D7DFE5]/80">
                   {step.summary}
                 </p>
               </div>
-              <p className="mt-6 border-t border-white/10 pt-4 font-mono-tech text-[11px] text-[#829186]">
+              <p className="mt-6 font-mono-tech text-[11px] text-[#F3C969]/85">
                 {step.detail}
               </p>
-            </li>
+            </div>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );

@@ -56,7 +56,7 @@ export function setupStudioRenderer(
   renderer.toneMappingExposure = options?.exposure ?? 1.08;
   renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = !isSoftwareGl;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.setSize(container.clientWidth || 800, container.clientHeight || 500);
   container.appendChild(renderer.domElement);
 

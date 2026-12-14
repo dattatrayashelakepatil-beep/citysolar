@@ -36,40 +36,40 @@ export function WhyCitySolarSection() {
     <section
       id="why-city-solar"
       aria-labelledby="why-heading"
-      className="surface-ivory py-24 lg:py-32"
+      className="surface-porcelain py-24 lg:py-32"
     >
       <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
         <div className="max-w-2xl">
-          <p className="font-mono-tech text-xs tracking-[0.16em] text-[#829186] uppercase">
+          <p className="font-mono-tech text-xs tracking-[0.16em] text-[#536373] uppercase">
             07. Engineering Standards
           </p>
           <h2
             id="why-heading"
-            className="font-display mt-3 text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#101412]"
+            className="font-display mt-3 text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#14263A]"
           >
             Why CITY SOLAR.
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#252A27]/80 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-[#536373]/80 sm:text-base">
             Clean energy infrastructure should perform reliably for twenty-five years and
             respect the architecture it sits upon. Four operational disciplines guide every project.
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 divide-y divide-[#101412]/12 border-y border-[#101412]/12 md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-1 divide-y divide-[#14263A]/12 border-y border-[#14263A]/12 md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-4">
           {PILLARS.map((pillar) => (
             <div key={pillar.title} className="flex flex-col justify-between py-8 md:px-7 md:first:pl-0 md:last:pr-0">
               <div>
-                <span className="font-mono-tech text-xs text-[#E9A943]">
+                <span className="font-mono-tech text-xs text-[#F0643B]">
                   {pillar.number}
                 </span>
-                <h3 className="font-display mt-3 text-xl font-semibold text-[#101412]">
+                <h3 className="font-display mt-3 text-xl font-semibold text-[#14263A]">
                   {pillar.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#252A27]/80">
+                <p className="mt-3 text-sm leading-relaxed text-[#536373]/80">
                   {pillar.description}
                 </p>
               </div>
-              <p className="mt-6 border-t border-[#101412]/10 pt-4 font-mono-tech text-[11px] leading-relaxed text-[#829186]">
+              <p className="mt-6 border-t border-[#14263A]/10 pt-4 font-mono-tech text-[11px] leading-relaxed text-[#536373]">
                 {pillar.evidence}
               </p>
             </div>
@@ -81,15 +81,15 @@ export function WhyCitySolarSection() {
           {COMPANY_CONFIG.certifications.map((cert) => (
             <div
               key={cert.id}
-              className="border border-[#101412]/10 bg-[#FFFFFF] p-5"
+              className="border border-[#14263A]/10 bg-[#FFFFFF] p-5"
             >
-              <h4 className="font-display text-sm font-semibold text-[#101412]">
+              <h4 className="font-display text-sm font-semibold text-[#14263A]">
                 {cert.name}
               </h4>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#252A27]/75">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#536373]/75">
                 {cert.scope}
               </p>
-              <p className="mt-3 font-mono-tech text-[11px] text-[#829186]">
+              <p className="mt-3 font-mono-tech text-[11px] text-[#536373]">
                 {cert.status}
               </p>
             </div>

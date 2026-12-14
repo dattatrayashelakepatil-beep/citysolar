@@ -13,27 +13,27 @@ export function FaqSection() {
     <section
       id="faqs"
       aria-labelledby="faq-heading"
-      className="surface-ivory py-24 lg:py-32"
+      className="surface-porcelain py-24 lg:py-32"
     >
       <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="font-mono-tech text-xs tracking-[0.16em] text-[#829186] uppercase">
+            <p className="font-mono-tech text-xs tracking-[0.16em] text-[#536373] uppercase">
               09. Technical Clarity
             </p>
             <h2
               id="faq-heading"
-              className="font-display mt-3 text-[clamp(2rem,3.4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#101412]"
+              className="font-display mt-3 text-[clamp(2rem,3.4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#14263A]"
             >
               Frequently asked questions.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#252A27]/80">
+            <p className="mt-4 text-sm leading-relaxed text-[#536373]/80">
               Straightforward answers on how solar generation works, installation logistics,
               battery storage decisions, and maintenance expectations.
             </p>
           </div>
 
-          <div className="divide-y divide-[#101412]/12 border-y border-[#101412]/12 lg:col-span-8">
+          <div className="divide-y divide-[#14263A]/12 border-y border-[#14263A]/12 lg:col-span-8">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openId === item.id;
               const panelId = `faq-panel-${item.id}`;
@@ -44,18 +44,18 @@ export function FaqSection() {
                     onClick={() => toggle(item.id)}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    className="flex min-h-[60px] w-full items-center justify-between gap-6 py-5 text-left transition-colors hover:text-[#b47b1e]"
+                    className="flex min-h-[60px] w-full items-center justify-between gap-6 py-5 text-left transition-colors hover:text-[#F0643B]"
                   >
                     <span className="flex items-baseline gap-4">
-                      <span className="font-mono-tech text-xs text-[#829186]">
+                      <span className="font-mono-tech text-xs text-[#536373]">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <span className="font-display text-base font-medium text-[#101412] sm:text-lg">
+                      <span className="font-display text-base font-medium text-[#14263A] sm:text-lg">
                         {item.question}
                       </span>
                     </span>
                     <span
-                      className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#101412]/15 text-[#101412]"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#14263A]/15 text-[#14263A]"
                       aria-hidden="true"
                     >
                       {isOpen ? (
@@ -69,7 +69,7 @@ export function FaqSection() {
                   {isOpen && (
                     <div
                       id={panelId}
-                      className="pb-6 pl-8 pr-4 text-sm leading-relaxed text-[#252A27]/85 sm:pl-10 sm:text-[15px]"
+                      className="pb-6 pl-8 pr-4 text-sm leading-relaxed text-[#536373]/85 sm:pl-10 sm:text-[15px]"
                     >
                       {item.answer}
                     </div>

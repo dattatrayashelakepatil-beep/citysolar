@@ -91,12 +91,12 @@ export function EnquiryForm({
   };
 
   const inputClass = isDark
-    ? 'mt-1.5 w-full border border-white/20 bg-[#101412] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#829186] focus:border-[#E9A943] focus:outline-none'
-    : 'mt-1.5 w-full border border-[#101412]/20 bg-[#FFFFFF] px-4 py-3 text-sm text-[#101412] placeholder:text-[#829186] focus:border-[#101412] focus:outline-none';
+    ? 'mt-1.5 w-full border border-white/20 bg-[#14263A] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#536373] focus:border-[#F0643B] focus:outline-none'
+    : 'mt-1.5 w-full border border-[#14263A]/20 bg-[#FFFFFF] px-4 py-3 text-sm text-[#14263A] placeholder:text-[#536373] focus:border-[#14263A] focus:outline-none';
 
   const labelClass = isDark
-    ? 'block font-mono-tech text-xs text-[#F5F4EF]'
-    : 'block font-mono-tech text-xs text-[#252A27]';
+    ? 'block font-mono-tech text-xs text-[#F5F3ED]'
+    : 'block font-mono-tech text-xs text-[#536373]';
 
   if (result) {
     return (
@@ -104,11 +104,11 @@ export function EnquiryForm({
         role="status"
         className={`border p-6 sm:p-8 ${
           isDark
-            ? 'border-[#E9A943]/40 bg-[#141917] text-[#F5F4EF]'
-            : 'border-[#101412]/15 bg-[#FFFFFF] text-[#101412]'
+            ? 'border-[#F0643B]/40 bg-[#0D1B2A] text-[#F5F3ED]'
+            : 'border-[#14263A]/15 bg-[#FFFFFF] text-[#14263A]'
         }`}
       >
-        <p className="font-mono-tech text-xs text-[#E9A943] uppercase">
+        <p className="font-mono-tech text-xs text-[#F0643B] uppercase">
           {result.status === 'delivered'
             ? 'Enquiry Delivered'
             : result.status === 'backend_not_configured'
@@ -123,7 +123,7 @@ export function EnquiryForm({
         </h3>
         <p
           className={`mt-3 text-sm leading-relaxed ${
-            isDark ? 'text-[#A6ACA7]' : 'text-[#252A27]/80'
+            isDark ? 'text-[#D7DFE5]' : 'text-[#536373]/80'
           }`}
         >
           {result.message}
@@ -133,7 +133,7 @@ export function EnquiryForm({
           {result.mailtoHref && (
             <a
               href={result.mailtoHref}
-              className="inline-flex min-h-[44px] items-center gap-2 bg-[#E9A943] px-5 py-2.5 text-xs font-semibold text-[#101412] transition-colors hover:bg-[#f0b95d]"
+              className="inline-flex min-h-[44px] items-center gap-2 bg-[#F0643B] px-5 py-2.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#d9542e]"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               Open in Email Client
@@ -144,11 +144,11 @@ export function EnquiryForm({
             onClick={handleCopyBrief}
             className={`inline-flex min-h-[44px] items-center gap-2 border px-4 py-2.5 text-xs font-medium ${
               isDark
-                ? 'border-white/20 text-[#F5F4EF] hover:border-white/45'
-                : 'border-[#101412]/20 text-[#101412] hover:border-[#101412]'
+                ? 'border-white/20 text-[#F5F3ED] hover:border-white/45'
+                : 'border-[#14263A]/20 text-[#14263A] hover:border-[#14263A]'
             }`}
           >
-            {copied ? <Check className="h-4 w-4 text-[#E9A943]" /> : <Copy className="h-4 w-4" />}
+            {copied ? <Check className="h-4 w-4 text-[#F0643B]" /> : <Copy className="h-4 w-4" />}
             {copied ? 'Brief Copied' : 'Copy Enquiry Brief'}
           </button>
           <button
@@ -169,11 +169,11 @@ export function EnquiryForm({
         <div
           className={`border p-4 text-xs leading-relaxed ${
             isDark
-              ? 'border-[#E9A943]/35 bg-[#E9A943]/10 text-[#F5F4EF]'
-              : 'border-[#101412]/15 bg-[#F5F4EF] text-[#252A27]'
+              ? 'border-[#F0643B]/35 bg-[#F0643B]/10 text-[#F5F3ED]'
+              : 'border-[#14263A]/15 bg-[#F5F3ED] text-[#536373]'
           }`}
         >
-          <span className="font-mono-tech block text-[11px] text-[#b47b1e] uppercase">
+          <span className="font-mono-tech block text-[11px] text-[#F0643B] uppercase">
             Attached Calculator Estimate
           </span>
           <span className="mt-1 block">{formData.calculatorSummary}</span>
@@ -336,7 +336,7 @@ export function EnquiryForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-[48px] items-center gap-2.5 bg-[#E9A943] px-7 py-3 text-sm font-semibold text-[#101412] transition-colors hover:bg-[#f0b95d] disabled:opacity-50"
+          className="inline-flex min-h-[48px] items-center gap-2.5 bg-[#F0643B] px-7 py-3 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#d9542e] disabled:opacity-50"
         >
           {submitting ? 'Preparing Request…' : 'Submit Assessment Enquiry'}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

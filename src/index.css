@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #101412;
-  --color-ivory: #F5F4EF;
-  --color-amber-solar: #E9A943;
-  --color-graphite: #252A27;
-  --color-sage-muted: #829186;
-  --color-soft-white: #FFFFFF;
-  --color-grey-muted: #A6ACA7;
+  --color-midnight: #14263A;
+  --color-midnight-deep: #0D1B2A;
+  --color-porcelain: #F5F3ED;
+  --color-signal-orange: #F0643B;
+  --color-voltage-yellow: #F3C969;
+  --color-steel-grey: #D7DFE5;
+  --color-slate: #536373;
+  --color-pure-white: #FFFFFF;
 
-  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #F5F4EF;
-    color: #101412;
+    background-color: #F5F3ED;
+    color: #14263A;
     scroll-behavior: smooth;
   }
 
@@ -32,7 +33,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #E9A943;
+    outline: 2px solid #F0643B;
     outline-offset: 2px;
   }
 }
@@ -50,16 +51,28 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Optical compensation for light typography on obsidian backgrounds */
+/* Solar Signal surface tokens */
+.surface-midnight {
+  background-color: #14263A;
+  color: #F5F3ED;
+  letter-spacing: 0.005em;
+}
+
+.surface-porcelain {
+  background-color: #F5F3ED;
+  color: #14263A;
+}
+
+/* Legacy aliases mapped to Solar Signal so no stale dark-green leaks */
 .surface-obsidian {
-  background-color: #101412;
-  color: #F5F4EF;
-  letter-spacing: 0.008em;
+  background-color: #14263A;
+  color: #F5F3ED;
+  letter-spacing: 0.005em;
 }
 
 .surface-ivory {
-  background-color: #F5F4EF;
-  color: #101412;
+  background-color: #F5F3ED;
+  color: #14263A;
 }
 
 @media (prefers-reduced-motion: reduce) {

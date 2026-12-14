@@ -17,12 +17,12 @@ export function TestimonialsSection() {
     <section
       id="experiences"
       aria-labelledby="testimonials-heading"
-      className="surface-obsidian border-y border-white/10 py-24 lg:py-32"
+      className="surface-midnight border-y border-white/10 py-24 lg:py-32"
     >
       <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="font-mono-tech text-xs tracking-[0.16em] text-[#E9A943] uppercase">
+            <p className="font-mono-tech text-xs tracking-[0.16em] text-[#F0643B] uppercase">
               08. Customer Experiences
             </p>
             <h2
@@ -34,14 +34,14 @@ export function TestimonialsSection() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="font-mono-tech text-xs text-[#829186]">
+            <span className="font-mono-tech text-xs text-[#536373]">
               0{index + 1} / 0{CUSTOMER_EXPERIENCES.length}
             </span>
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous customer experience"
-              className="inline-flex h-11 w-11 items-center justify-center border border-white/20 text-[#F5F4EF] transition-colors hover:border-[#E9A943] hover:text-[#E9A943]"
+              className="inline-flex h-11 w-11 items-center justify-center border border-white/20 text-[#F5F3ED] transition-colors hover:border-[#F0643B] hover:text-[#F0643B]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -49,7 +49,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={handleNext}
               aria-label="Next customer experience"
-              className="inline-flex h-11 w-11 items-center justify-center border border-white/20 text-[#F5F4EF] transition-colors hover:border-[#E9A943] hover:text-[#E9A943]"
+              className="inline-flex h-11 w-11 items-center justify-center border border-white/20 text-[#F5F3ED] transition-colors hover:border-[#F0643B] hover:text-[#F0643B]"
             >
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -58,23 +58,23 @@ export function TestimonialsSection() {
 
         <div className="mt-12 grid grid-cols-1 gap-8 border-t border-white/12 pt-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="font-mono-tech text-xs text-[#E9A943]">
+            <p className="font-mono-tech text-xs text-[#F0643B]">
               {current.category}
             </p>
             <h3 className="font-display mt-2 text-lg font-semibold text-[#FFFFFF]">
               {current.customerName}
             </h3>
-            <p className="mt-1 text-sm text-[#A6ACA7]">{current.location}</p>
-            <p className="mt-4 font-mono-tech text-xs text-[#829186]">
+            <p className="mt-1 text-sm text-[#D7DFE5]">{current.location}</p>
+            <p className="mt-4 font-mono-tech text-xs text-[#536373]">
               {current.systemScope}
             </p>
           </div>
 
           <div className="lg:col-span-8">
-            <blockquote className="font-display text-xl leading-relaxed font-normal text-[#F5F4EF] sm:text-2xl lg:text-[26px] lg:leading-[1.42]">
+            <blockquote className="font-display text-xl leading-relaxed font-normal text-[#F5F3ED] sm:text-2xl lg:text-[26px] lg:leading-[1.42]">
               “{current.quote}”
             </blockquote>
-            <p className="mt-6 font-mono-tech text-[11px] text-[#829186]">
+            <p className="mt-6 font-mono-tech text-[11px] text-[#536373]">
               Verification policy: CITY SOLAR does not publish fictional or AI-generated testimonials. Verified client endorsements replace these slots as permissions are logged.
             </p>
           </div>

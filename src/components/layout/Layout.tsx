@@ -34,10 +34,10 @@ export function Layout({ children }: LayoutProps) {
   const hideMobileCta = location.pathname === '/contact';
 
   return (
-    <div className="min-h-screen bg-[#F5F4EF] text-[#101412]">
+    <div className="min-h-screen bg-[#F5F3ED] text-[#14263A]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-[#E9A943] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#101412]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-[#F0643B] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#FFFFFF]"
       >
         Skip to main content
       </a>
@@ -50,16 +50,15 @@ export function Layout({ children }: LayoutProps) {
 
       <Footer />
 
-      {/* Discreet mobile sticky consultation bar (52px tall < 7% viewport height) */}
       {showMobileSticky && !hideMobileCta && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-[#101412]/96 px-4 py-2.5 md:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-[#14263A]/96 px-4 py-2.5 md:hidden">
           <div className="flex items-center justify-between gap-3">
-            <span className="text-xs font-medium text-[#F5F4EF]">
-              Ready for a roof assessment?
+            <span className="text-xs font-medium text-[#F5F3ED]">
+              Ready for a solar assessment?
             </span>
             <Link
               to="/contact"
-              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 bg-[#E9A943] px-3.5 py-1.5 text-xs font-semibold text-[#101412] whitespace-nowrap"
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 bg-[#F0643B] px-3.5 py-1.5 text-xs font-semibold text-[#FFFFFF] whitespace-nowrap"
             >
               Get a Quote
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
