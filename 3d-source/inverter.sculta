@@ -1,0 +1,46 @@
+# CITY SOLAR · wall-mount hybrid inverter, modeled with Sculta
+# Z-up, metres. Front (control face) is -Y, which exports to +Z in glTF.
+W = 1.45
+D = 0.40
+H = 2.05
+
+body = box(W, D, H, z0=0)
+  | bevel(vertical, 0.028, segs=3)
+  | bevel(top_rim, 0.01, segs=2)
+  | mat("inverter_alloy", color=(0.78, 0.79, 0.78), metallic=0.7, roughness=0.3)
+
+# Recessed dark control face
+bezel = box(W - 0.12, 0.035, H - 0.16, at=(0, -D/2 - 0.006, H/2))
+  | bevel(vertical, 0.02, segs=2)
+  | mat("face_graphite", color=(0.10, 0.11, 0.11), metallic=0.35, roughness=0.42)
+
+# Glass display with a live amber status line
+screen = box(0.94, 0.022, 0.42, at=(0, -D/2 - 0.032, H * 0.66))
+  | bevel(vertical, 0.014, segs=2)
+  | mat("display_glass", color=(0.015, 0.02, 0.025), metallic=0.15, roughness=0.08)
+
+status = box(0.62, 0.004, 0.028, at=(0, -D/2 - 0.045, H * 0.66))
+  | mat("status_amber", color=(0.95, 0.78, 0.41), metallic=0.0, roughness=0.3, emissive=(0.95, 0.72, 0.32), emissive_strength=2.2)
+
+# Three small state LEDs under the screen
+leds = [box(0.022, 0.004, 0.022, at=(-0.08 + i * 0.08, -D/2 - 0.022, H * 0.52))
+        for i in range(3)] | mat("led_readout", color=(0.9, 0.74, 0.4), metallic=0.1, roughness=0.25, emissive=(0.95, 0.74, 0.34), emissive_strength=1.6)
+
+# Rotary DC isolator with a machined handle
+isolator = cyl(0.062, 0.075, axis=y, at=(-0.44, -D/2 - 0.045, 0.34))
+  | mat("isolator_polymer", color=(0.09, 0.095, 0.1), metallic=0.1, roughness=0.45)
+handle = box(0.17, 0.03, 0.045, at=(-0.44, -D/2 - 0.09, 0.34))
+  | bevel(vertical, 0.012, segs=2)
+  | mat("handle_alloy", color=(0.55, 0.57, 0.58), metallic=0.85, roughness=0.3)
+
+# Cable glands along the bottom edge
+glands = [cyl(0.036, 0.09, axis=y, segs=20, at=(-0.12 + i * 0.24, -D/2 + 0.03, 0.10))
+          for i in range(3)] | mat("gland_polymer", color=(0.08, 0.085, 0.09), metallic=0.05, roughness=0.6)
+
+# Vertical cooling fins across the rear
+fins = [box(0.014, 0.14, H * 0.78, at=(-(W - 0.22)/2 + i * (W - 0.22) / 15, D/2 + 0.065, H * 0.5))
+        for i in range(16)] | mat("heatsink_graphite", color=(0.13, 0.14, 0.14), metallic=0.65, roughness=0.45)
+
+# Wall bracket spine
+bracket = box(0.30, 0.07, 0.55, at=(0, D/2 + 0.02, H - 0.42))
+  | mat("bracket_steel", color=(0.36, 0.38, 0.4), metallic=0.85, roughness=0.35)

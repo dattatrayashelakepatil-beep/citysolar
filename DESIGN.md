@@ -47,7 +47,7 @@ Type scale is fluid (`clamp()`), with balanced line lengths and tabular numerals
 
 Sections alternate deliberately rather than repeating one card grid:
 
-1. Cinematic 3D hero with editorial type field.
+1. Cinematic drone-video hero with editorial type field.
 2. Slim credibility register.
 3. Asymmetric sector selector with large architectural image.
 4. Dark interactive six-stage system architecture.
@@ -62,11 +62,15 @@ Sections alternate deliberately rather than repeating one card grid:
 
 ## 3D and motion
 
-- Hero: interactive urban solar microgrid with façade mullions, rooftop arrays, inverter, battery stack,
-  guardrails, planting, contact shadows and energy bus pulses. Camera eases between component presets.
-- Six-stage circuit: one continuous scroll-scrubbed camera path through a Catmull-Rom curve. Scroll
-  forwards or backwards to scrub; the stage rail selects a specific stage.
-- Hardware studio: drag-to-rotate product model rendered on demand.
+- Hero: full-bleed muted drone orbit over a real rooftop photovoltaic array (Pexels License), colour-graded
+  toward Solar Signal, with a gentle scroll parallax. A 540p cut loads on phones; playback pauses off-screen
+  and in hidden tabs. The interactive 3D microgrid remains the fallback for reduced-motion users or failed loads.
+- Six-stage circuit: one scroll source drives everything. The grid pins below the header once it fully fits the
+  viewport (including the phone quote bar), the all-intra video scrubs in both directions, and the readout,
+  progress bar and stage rail follow the same progress value. Selecting a stage scrolls to that exact point
+  instead of freezing the sync. The 3D diorama remains the fallback.
+- Hardware studio: panel, inverter and battery GLBs modelled in Sculta (`3d-source/*.sculta`, `npm run models`),
+  loaded over an instant procedural fallback and drag-rotated on demand.
 - Reduced-motion users receive static fallbacks. Software WebGL receives lower-cost rendering.
 
 ## Data integrity

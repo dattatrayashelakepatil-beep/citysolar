@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "models": "npx -y sculta-3d eval --strict --scene --out public/models/panel.glb 3d-source/panel.sculta && npx -y sculta-3d eval --strict --scene --out public/models/inverter.glb 3d-source/inverter.sculta && npx -y sculta-3d eval --strict --scene --out public/models/battery.glb 3d-source/battery.sculta"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

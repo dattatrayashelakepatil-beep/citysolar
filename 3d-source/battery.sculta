@@ -1,0 +1,45 @@
+# CITY SOLAR · modular LFP battery storage stack, modeled with Sculta
+# Z-up, metres. Front is -Y, which exports to +Z in glTF.
+def module(z) = box(1.46, 0.60, 0.50, z0=z)
+  | bevel(vertical, 0.03, segs=3)
+  | mat("battery_enclosure", color=(0.15, 0.16, 0.16), metallic=0.5, roughness=0.4)
+
+def faceplate(z) = box(1.34, 0.02, 0.40, at=(0, -0.307, z + 0.25))
+  | bevel(vertical, 0.016, segs=2)
+  | mat("battery_face", color=(0.80, 0.80, 0.78), metallic=0.6, roughness=0.3)
+
+def grip(z) = box(0.34, 0.012, 0.035, at=(0, -0.318, z + 0.09))
+  | mat("grip_polymer", color=(0.06, 0.065, 0.07), metallic=0.05, roughness=0.55)
+
+base = box(1.60, 0.68, 0.12, z0=0)
+  | bevel(vertical, 0.02, segs=2)
+  | mat("plinth_graphite", color=(0.08, 0.09, 0.09), metallic=0.4, roughness=0.5)
+
+m0 = module(0.14)
+m1 = module(0.67)
+m2 = module(1.20)
+f0 = faceplate(0.14)
+f1 = faceplate(0.67)
+f2 = faceplate(1.20)
+g0 = grip(0.14)
+g1 = grip(0.67)
+g2 = grip(1.20)
+
+# BMS controller head
+head = box(1.46, 0.60, 0.25, z0=1.73)
+  | bevel(vertical, 0.03, segs=3)
+  | mat("bms_head", color=(0.10, 0.11, 0.11), metallic=0.55, roughness=0.35)
+
+charge = box(0.56, 0.006, 0.03, at=(0, -0.303, 1.855))
+  | mat("charge_amber", color=(0.95, 0.78, 0.41), metallic=0.0, roughness=0.3, emissive=(0.95, 0.72, 0.32), emissive_strength=2.2)
+
+# State-of-charge pips: three lit, two dim
+pips_on = [box(0.07, 0.005, 0.02, at=(-0.2 + i * 0.1, -0.303, 1.80))
+           for i in range(3)] | mat("soc_on", color=(0.95, 0.78, 0.41), metallic=0.0, roughness=0.3, emissive=(0.95, 0.72, 0.32), emissive_strength=1.8)
+pips_off = [box(0.07, 0.005, 0.02, at=(0.1 + i * 0.1, -0.303, 1.80))
+            for i in range(2)] | mat("soc_off", color=(0.22, 0.23, 0.23), metallic=0.3, roughness=0.5)
+
+# Side lifting handles on each module
+handles = [box(0.035, 0.16, 0.035, at=((-1 + (i % 2) * 2) * 0.742, 0, 0.14 + floor(i / 2) * 0.53 + 0.40))
+           for i in range(6)]
+  | mat("handle_alloy", color=(0.62, 0.64, 0.66), metallic=0.8, roughness=0.3)

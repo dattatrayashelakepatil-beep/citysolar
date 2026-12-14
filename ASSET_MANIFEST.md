@@ -21,13 +21,27 @@ unknown-license assets are used.
 | File | Source | License |
 | --- | --- | --- |
 | solar-six-stage.mp4 | Generated for CITY SOLAR via Grok Imagine 1.5 (OpenBot credits, paid for by the site owner) | Site-owned |
+| hero-solar-orbit.mp4 | "Aerial View of Solar Panels on Modern Building" — https://www.pexels.com/video/aerial-view-of-solar-panels-on-modern-building-34417959/ | Pexels License |
+| hero-solar-orbit-540.mp4 | Phone cut (960x540) of the same clip | Pexels License |
+| hero-solar-orbit-poster.jpg | First-frame poster from the same clip | Pexels License |
 
-## 3D Models
+The hero clip was colour-graded toward the Solar Signal palette and re-encoded at
+1080p CRF 31 (5.8 MB) with a 540p phone cut (1.6 MB). No audio track.
 
-The existing 3D scenes (hero complex, six-stage diorama, hardware viewer) are
-original stylized work built for the SOLAR SIGNAL identity. Free-model
-libraries were evaluated: Sketchfab and CGTrader downloads require accounts and
-per-model license review; Poly Haven (CC0) carries no photovoltaic equipment
-models. Downloaded architecture models did not match the diorama's material
-palette or proportions, so no replacement was integrated — per the project
-rule of never swapping a coherent existing model for an inferior one.
+## 3D Models (public/models/, sources in 3d-source/)
+
+The hardware viewer's panel, inverter and battery were modelled with
+[Sculta](https://github.com/wrong-nebula/sculta) v0.4.7, a pure-Rust headless
+B-rep/polyhedral modelling engine. Each part is watertight (WT=ok, NM=0) and
+exported to glTF 2.0 with PBR materials. Regenerate with `npm run models`.
+
+| File | Source script | Notes |
+| --- | --- | --- |
+| panel.glb | 3d-source/panel.sculta | 6x12 half-cut cell matrix, busbars, frame, junction box |
+| inverter.glb | 3d-source/inverter.sculta | Beveled enclosure, control face, glass display, heatsink fins |
+| battery.glb | 3d-source/battery.sculta | Three LFP modules, BMS head, charge bar, lifting handles |
+
+The six-stage diorama and hero 3D scene remain original stylised Three.js work.
+Free-model libraries were evaluated: Sketchfab and CGTrader downloads require
+accounts and per-model license review; Poly Haven (CC0) carries no photovoltaic
+equipment models.

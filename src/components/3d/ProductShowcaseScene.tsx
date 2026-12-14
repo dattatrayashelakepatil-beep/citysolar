@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {
   checkWebGLSupport,
   createArchitecturalTextures,
@@ -15,6 +16,17 @@ interface ProductShowcaseSceneProps {
   category: ProductCategory;
   theme: 'dark' | 'light';
 }
+
+/**
+ * Hardware models built with Sculta (wrong-nebula/sculta) from the source files
+ * in `3d-source/*.sculta`. The procedural model shows first and these replace it
+ * once loaded, so a missing file never leaves an empty viewer.
+ */
+const SCULTA_MODELS: Partial<Record<string, { url: string; y: number; scale: number; tiltX?: number }>> = {
+  panels: { url: '/models/panel.glb', y: 0.03, scale: 0.92, tiltX: -0.1 },
+  inverters: { url: '/models/inverter.glb', y: -0.95, scale: 1 },
+  batteries: { url: '/models/battery.glb', y: -0.98, scale: 1 },
+};
 
 export function ProductShowcaseScene({ category, theme }: ProductShowcaseSceneProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -88,6 +100,10 @@ export function ProductShowcaseScene({ category, theme }: ProductShowcaseScenePr
 
     const modelGroup = new THREE.Group();
     scene.add(modelGroup);
+    // Procedural model is shown instantly and stays as the fallback if the
+    // Sculta-modeled GLB cannot be loaded.
+    const procedural = new THREE.Group();
+    modelGroup.add(procedural);
 
     const darkFrameMat = new THREE.MeshStandardMaterial({
       color: '#191e1c',
@@ -116,7 +132,7 @@ export function ProductShowcaseScene({ category, theme }: ProductShowcaseScenePr
       const panelPivot = new THREE.Group();
       panelPivot.rotation.set(0.52, 0.28, 0);
       panelPivot.scale.setScalar(0.86);
-      modelGroup.add(panelPivot);
+      procedural.add(panelPivot);
 
       const frameOuter = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.06, 3.1), darkFrameMat);
       panelPivot.add(frameOuter);
@@ -146,7 +162,7 @@ export function ProductShowcaseScene({ category, theme }: ProductShowcaseScenePr
       // Precision architectural wall-mount hybrid inverter
       const invGroup = new THREE.Group();
       invGroup.position.y = 0.15;
-      modelGroup.add(invGroup);
+      procedural.add(invGroup);
 
       const mainBody = new THREE.Mesh(new THREE.BoxGeometry(1.45, 2.05, 0.42), satinAlloyMat);
       invGroup.add(mainBody);
@@ -186,7 +202,7 @@ export function ProductShowcaseScene({ category, theme }: ProductShowcaseScenePr
       // Modular LFP Energy Storage Stack (3 precision modules + controller head)
       const stack = new THREE.Group();
       stack.position.y = -0.98;
-      modelGroup.add(stack);
+      procedural.add(stack);
 
       const baseFoot = new THREE.Mesh(new THREE.BoxGeometry(1.58, 0.14, 0.66), darkFrameMat);
       baseFoot.position.y = 0.07;
@@ -214,7 +230,7 @@ export function ProductShowcaseScene({ category, theme }: ProductShowcaseScenePr
       // Energy Monitoring Gateway & CT Metering Hub
       const hub = new THREE.Group();
       hub.position.y = 0.1;
-      modelGroup.add(hub);
+      procedural.add(hub);
 
       const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.75, 1.12, 0.22), darkFrameMat);
       hub.add(chassis);
@@ -233,6 +249,31 @@ export function ProductShowcaseScene({ category, theme }: ProductShowcaseScenePr
         bar.position.set(-0.42 + idx * 0.28, -0.22 + h / 2, 0.145);
         hub.add(bar);
       });
+    }
+
+    // Load the Sculta-built hardware model for this category.
+    const modelSpec = SCULTA_MODELS[category];
+    if (modelSpec) {
+      new GLTFLoader().load(
+        modelSpec.url,
+        (gltf) => {
+          if (disposed) {
+            disposeObject3D(gltf.scene);
+            return;
+          }
+          const root = gltf.scene;
+          root.position.y = modelSpec.y;
+          root.scale.setScalar(modelSpec.scale);
+          if (modelSpec.tiltX) root.rotation.x = modelSpec.tiltX;
+          procedural.visible = false;
+          modelGroup.add(root);
+          requestRender();
+        },
+        undefined,
+        () => {
+          // Keep the procedural model on screen if the GLB is unavailable.
+        },
+      );
     }
 
     // Gentle interactive horizontal drag-to-rotate (on-demand rendering)
