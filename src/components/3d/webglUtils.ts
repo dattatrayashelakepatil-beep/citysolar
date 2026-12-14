@@ -38,6 +38,27 @@ export function checkWebGLSupport(): boolean {
   }
 }
 
+export type QualityTier = 'high' | 'medium' | 'low';
+
+/**
+ * Coarse device performance profile. GPU identification is never the sole
+ * indicator: it combines software-GL detection, CPU core count, memory hint
+ * and viewport class into a conservative rendering budget.
+ */
+export function detectQualityTier(): QualityTier {
+  if (typeof navigator === 'undefined' || typeof window === 'undefined') return 'medium';
+  if (detectSoftwareGl()) return 'low';
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  const cores = nav.hardwareConcurrency || 4;
+  const memoryGb = nav.deviceMemory || 8;
+  const minScreenSide = Math.min(window.screen?.width || 1280, window.screen?.height || 800);
+  if (cores <= 2 || memoryGb <= 2 || minScreenSide < 500) return 'low';
+  if (cores <= 4 || memoryGb <= 4) return 'medium';
+  return 'high';
+}
+
+const TIER_PIXEL_RATIO_CAP: Record<QualityTier, number> = { high: 2, medium: 1.5, low: 1 };
+
 export function setupStudioRenderer(
   container: HTMLElement,
   isSoftwareGl: boolean,
@@ -54,8 +75,11 @@ export function setupStudioRenderer(
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = options?.exposure ?? 1.08;
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = !isSoftwareGl;
+  const tier = detectQualityTier();
+  renderer.setPixelRatio(
+    isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, TIER_PIXEL_RATIO_CAP[tier]),
+  );
+  renderer.shadowMap.enabled = !isSoftwareGl && tier !== 'low';
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.setSize(container.clientWidth || 800, container.clientHeight || 500);
   container.appendChild(renderer.domElement);
