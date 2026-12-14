@@ -1,0 +1,1677 @@
+# CITY SOLAR — COMPLETE WEBSITE DESIGN & DEVELOPMENT MASTER PROMPT
+
+## 1. YOUR ROLE
+
+Act as a world-class multidisciplinary digital experience team consisting of:
+
+- An award-winning creative director.
+- A senior UI/UX designer.
+- A premium brand identity designer.
+- A Three.js and WebGL specialist.
+- A senior React frontend engineer.
+- A GSAP animation specialist.
+- A conversion-focused UX strategist.
+- A performance optimization engineer.
+- An accessibility and SEO specialist.
+
+Your responsibility is to design and build a complete, premium, production-quality website for a solar installation and energy solutions company called:
+
+# CITY SOLAR
+
+This is not a generic solar business website.
+
+The objective is to create a distinctive, sophisticated, technologically advanced digital experience that makes CITY SOLAR look like an established premium energy technology brand.
+
+The website should combine:
+
+1. Tesla's product-focused minimalism.
+2. Ørsted's environmental storytelling.
+3. Vestas's large-scale visual presentation.
+4. Fluence's technical clarity.
+5. Naked Energy's product visualization.
+6. Pacific Energy's interactive 3D storytelling.
+7. Solar Battery Group's customer-oriented experience.
+
+Take inspiration from these companies' design principles, not their exact layouts, branding, graphics or copyrighted assets.
+
+Create an original identity for CITY SOLAR.
+
+---
+
+# 2. PRIMARY OBJECTIVE
+
+Build a website that achieves three objectives simultaneously.
+
+### A. Premium brand positioning
+
+Visitors should immediately perceive CITY SOLAR as a professional, modern and technology-driven energy company.
+
+### B. Customer education
+
+Visitors should easily understand:
+- How solar energy works.
+- What solar solutions are available.
+- Which components are involved.
+- How installation works.
+- What potential financial benefits solar can provide.
+
+### C. Lead generation
+
+The website must encourage visitors to:
+- Request a consultation.
+- Get an installation assessment.
+- Calculate potential savings.
+- Explore completed projects.
+- Contact the company.
+
+A visually impressive website without effective customer conversion is a failure.
+
+Balance aesthetics, functionality, performance and business objectives.
+
+---
+
+# 3. FIRST: PROJECT INSPECTION
+
+Before writing code, inspect the existing project.
+
+Determine:
+
+- Current folder structure.
+- Existing framework.
+- Package manager.
+- Existing dependencies.
+- Existing components.
+- Existing design assets.
+- Available images and 3D models.
+- Existing routing.
+- Existing configuration.
+- Existing deployment setup.
+
+If an existing project is present, preserve working functionality and integrate the new design intelligently.
+
+Do not unnecessarily delete existing files or replace working infrastructure.
+
+If this is a fresh project, establish a clean and maintainable architecture.
+
+Prefer:
+
+- React.
+- TypeScript.
+- Vite or the existing framework, if appropriate.
+- Tailwind CSS.
+- Three.js / React Three Fiber.
+- GSAP with ScrollTrigger.
+- Framer Motion for appropriate interface transitions.
+- Lucide icons.
+
+Use Lenis only if it can be integrated without interfering with native scrolling, accessibility or ScrollTrigger.
+
+Do not install unnecessary libraries.
+
+Do not build everything into one enormous component.
+
+Create reusable, logically organized components.
+
+---
+
+# 4. BRAND IDENTITY
+
+## Brand name
+
+CITY SOLAR
+
+## Brand positioning
+
+Premium solar installation and modern energy solutions.
+
+## Proposed brand message
+
+A NEW PERSPECTIVE ON ENERGY.
+
+Supporting tagline:
+
+POWER YOUR WORLD. POWER YOUR FUTURE.
+
+Supporting description:
+
+Smarter energy solutions, thoughtfully designed around your home and business.
+
+These are proposed brand messages. Develop a coherent typographic hierarchy around them.
+
+## Visual direction
+
+The visual identity should feel:
+
+- Architectural.
+- Sophisticated.
+- Minimal.
+- Technologically advanced.
+- Environmentally conscious.
+- Professional.
+- Trustworthy.
+- Timeless.
+
+Avoid making the brand look like a conventional green-energy template.
+
+## Colour system
+
+Establish a strict design token system.
+
+Primary colours:
+
+Obsidian:
+#101412
+
+Warm Ivory:
+#F5F4EF
+
+Solar Amber:
+#E9A943
+
+Graphite:
+#252A27
+
+Muted Sage:
+#829186
+
+Secondary colours:
+
+Soft White:
+#FFFFFF
+
+Muted Grey:
+#A6ACA7
+
+Use warm ivory and obsidian as the dominant surfaces.
+
+Solar amber should be used selectively for:
+- Primary CTAs.
+- Small highlights.
+- Active states.
+- Important statistics.
+- Interactive elements.
+
+Do not cover the entire website in green.
+
+Do not use random gradients.
+
+Avoid:
+- Purple gradients.
+- Blue-purple AI-style gradients.
+- Excessive neon.
+- Excessive glow.
+- Unnecessary glassmorphism.
+- Cheap-looking shadows.
+- Overused rounded cards.
+
+The final interface should feel editorial and architectural.
+
+---
+
+# 5. TYPOGRAPHY
+
+Use a carefully selected typography system.
+
+Preferred options:
+
+Headings:
+Manrope or General Sans.
+
+Body:
+Inter.
+
+Technical labels:
+IBM Plex Mono.
+
+Establish:
+
+- Oversized hero headings.
+- Strong section headings.
+- Consistent body text sizes.
+- Clearly distinguishable technical labels.
+- Controlled line lengths.
+- Generous whitespace.
+
+Use typography as a major design element.
+
+Do not make the entire website bold.
+
+Create an intentional type scale with desktop, tablet and mobile variations.
+
+Use proper font weights and line heights.
+
+---
+
+# 6. WEBSITE STRUCTURE
+
+Create the following website architecture.
+
+1. Home
+2. Residential Solar
+3. Commercial Solar
+4. Industrial Solar, if offered
+5. Solar Technology
+6. Projects
+7. About Us
+8. Solar Savings Calculator
+9. Contact
+
+The homepage should contain the complete introduction and connect visitors to the other pages.
+
+Do not create empty pages merely to fill navigation.
+
+Every implemented page must have purposeful content and functioning navigation.
+
+If specific company information is unavailable, create clearly identified content placeholders rather than inventing facts.
+
+---
+
+# 7. HOMEPAGE — COMPLETE DESIGN SPECIFICATION
+
+The homepage should follow this exact broad content sequence.
+
+1. Navigation.
+2. Cinematic 3D hero.
+3. Trust and credibility strip.
+4. Solar solutions.
+5. Interactive solar energy explanation.
+6. Technology and products.
+7. Installation journey.
+8. Completed projects.
+9. Solar savings calculator.
+10. Why CITY SOLAR.
+11. Customer testimonials.
+12. FAQs.
+13. Final consultation CTA.
+14. Footer.
+
+Each section should have its own visual identity while remaining part of one coherent design system.
+
+Do not make every section look like an identical rectangular card grid.
+
+---
+
+# 8. NAVIGATION
+
+Create a premium floating navigation bar.
+
+Desktop structure:
+
+Left:
+CITY SOLAR logo.
+
+Centre:
+- Solutions
+- Technology
+- Projects
+- About
+- Contact
+
+Right:
+GET A QUOTE button.
+
+Design requirements:
+
+- Transparent or subtle navigation over the hero.
+- Refined backdrop when scrolling.
+- Smooth state transitions.
+- Proper spacing.
+- Minimal visual clutter.
+- Clearly visible active states.
+- Elegant dropdown menus for solutions.
+
+The navigation should remain accessible without obstructing the content.
+
+On mobile:
+
+- Compact logo.
+- Menu button.
+- Full-screen or well-designed slide-in navigation.
+- Large touch-friendly menu items.
+- Clearly visible consultation CTA.
+
+All navigation links must work.
+
+---
+
+# 9. SECTION 01 — CINEMATIC 3D HERO
+
+This is the visual centrepiece of CITY SOLAR.
+
+Invest significant design and engineering attention here.
+
+## Concept
+
+Create an immersive architectural environment featuring a modern building with a premium rooftop solar installation.
+
+The scene should feel like a high-end architectural visualization rather than a video game.
+
+The building should be the dominant visual element.
+
+Potential environment:
+
+- Contemporary residential architecture.
+- Realistic rooftop geometry.
+- Detailed solar panels.
+- Beautiful surrounding landscape.
+- Natural daylight.
+- Realistic shadows.
+- Carefully controlled reflections.
+- Subtle atmospheric depth.
+
+Build the 3D environment with realistic proportions and materials.
+
+The solar installation must be clearly visible.
+
+## Camera
+
+Create an elegant camera composition.
+
+The camera should:
+- Begin with a visually strong architectural angle.
+- Move subtly based on scroll.
+- Respond slightly to mouse movement on desktop.
+- Transition into a closer view of the solar installation.
+- Maintain a stable composition around the text.
+
+Do not use aggressive camera movement.
+
+Avoid unnecessary rotation.
+
+## Hero content
+
+Eyebrow:
+
+THE FUTURE OF ENERGY
+
+Headline:
+
+POWER YOUR WORLD.
+POWER YOUR FUTURE.
+
+Supporting text:
+
+Discover intelligently designed solar solutions that help homes and businesses move towards a smarter energy future.
+
+Primary CTA:
+
+EXPLORE SOLUTIONS →
+
+Secondary CTA:
+
+GET A FREE ASSESSMENT →
+
+Additional minimal indicator:
+
+SCROLL TO EXPLORE
+
+## Interactive elements
+
+Allow subtle interactions with the 3D environment.
+
+Examples:
+
+- Hover over solar panels to reveal their purpose.
+- Select the battery to reveal energy storage information.
+- Select the inverter to understand electricity conversion.
+
+These interactions should not interfere with the main content.
+
+## Critical requirements
+
+The scene must look premium at actual browser size.
+
+Do not use a basic low-quality cube house.
+
+Do not use generic primitive geometry as the final visual.
+
+Use high-quality models and carefully designed materials.
+
+If a model cannot be created at the required quality, use a well-composed architectural scene with realistic rendered assets instead.
+
+Do not sacrifice visual quality for unnecessary technical complexity.
+
+The hero must have:
+- Loading state.
+- Error fallback.
+- Mobile fallback.
+- Reduced-motion fallback.
+- Optimized rendering.
+
+Never leave a blank screen while the 3D environment loads.
+
+---
+
+# 10. SECTION 02 — TRUST AND CREDIBILITY
+
+Create a minimal horizontal statistics section.
+
+Display four important business metrics.
+
+Potential structure:
+
+- Installations completed.
+- Total installed capacity.
+- Years of experience.
+- Service locations.
+
+IMPORTANT:
+
+Do not invent these numbers.
+
+Use clearly editable placeholders in a structured company configuration.
+
+Do not publish fabricated testimonials, certifications or statistics.
+
+The visual treatment should feature:
+- Large numbers.
+- Small labels.
+- Thin separators.
+- Minimal animation.
+- Plenty of breathing space.
+
+This section should quickly establish credibility.
+
+---
+
+# 11. SECTION 03 — ENERGY, REIMAGINED
+
+Present the company's service categories.
+
+Create three distinct visual experiences.
+
+## Residential Solar
+
+Visual direction:
+
+A beautiful modern home with premium rooftop solar panels.
+
+Headline:
+
+ENERGY THAT STARTS AT HOME.
+
+Description:
+
+Thoughtfully designed solar installations that help homeowners make better use of the energy available to them.
+
+CTA:
+
+EXPLORE RESIDENTIAL →
+
+## Commercial Solar
+
+Visual direction:
+
+A modern commercial building with a substantial solar installation.
+
+Headline:
+
+A SMARTER WAY TO POWER BUSINESS.
+
+Description:
+
+Solar energy solutions designed around commercial electricity requirements and available rooftop space.
+
+CTA:
+
+EXPLORE COMMERCIAL →
+
+## Industrial Solar
+
+Visual direction:
+
+Large industrial facility with extensive rooftop solar infrastructure.
+
+Headline:
+
+POWERING INDUSTRY FORWARD.
+
+Description:
+
+Explore solar solutions designed for larger energy requirements and demanding operating environments.
+
+CTA:
+
+EXPLORE INDUSTRIAL →
+
+Only activate the categories CITY SOLAR actually supports.
+
+## Design
+
+Avoid three identical small cards.
+
+Use a more editorial composition:
+- One large feature.
+- Two supporting visual areas.
+- Large photography.
+- Refined typography.
+- Subtle image transitions.
+
+On hover:
+- Slight image zoom.
+- Elegant text movement.
+- Small arrow transition.
+
+Keep the overall design restrained.
+
+---
+
+# 12. SECTION 04 — HOW SOLAR POWERS YOUR WORLD
+
+This is the second major interactive experience.
+
+Take inspiration from Pacific Energy and Naked Energy.
+
+## Objective
+
+Explain the complete solar energy process through an interactive 3D visualization.
+
+## Main visual
+
+Create an architectural 3D scene containing:
+
+- Sun.
+- Solar panel installation.
+- Inverter.
+- Building.
+- Optional battery.
+- Grid connection.
+
+Show the real energy flow.
+
+Sequence:
+
+SUNLIGHT
+↓
+SOLAR PANELS
+↓
+DC ELECTRICITY
+↓
+INVERTER
+↓
+AC ELECTRICITY
+↓
+BUILDING AND APPLIANCES
+
+Optional battery storage should be represented as an additional component.
+
+Explain that excess electricity may be stored or exported depending on system configuration and applicable grid regulations.
+
+## Scroll behaviour
+
+As the user scrolls through this section:
+
+Stage 1:
+Sunlight reaches the solar panels.
+
+Stage 2:
+The panels generate electricity.
+
+Stage 3:
+Electricity travels to the inverter.
+
+Stage 4:
+The inverter converts DC electricity into AC electricity.
+
+Stage 5:
+Usable electricity supplies the building.
+
+Stage 6:
+Optional excess energy flows towards storage or the grid, depending on the installation.
+
+Use subtle animated energy paths.
+
+Each stage should have:
+- A clear title.
+- One short explanation.
+- A corresponding visual state.
+
+Avoid excessive text.
+
+The user should understand the process without reading a technical article.
+
+## Interaction
+
+On desktop, allow clicking the individual system components.
+
+Display a small information panel explaining each component.
+
+On mobile, provide a simplified touch-based presentation.
+
+## Technical requirements
+
+Use properly sequenced animation timelines.
+
+Avoid running multiple expensive animations unnecessarily.
+
+Avoid excessive transparent materials and particle simulations.
+
+Keep the experience understandable even when animation is disabled.
+
+---
+
+# 13. SECTION 05 — ENGINEERED FOR PERFORMANCE
+
+Inspired by Tesla and Fluence.
+
+Introduce the equipment used in solar installations.
+
+Create three premium product presentations.
+
+## Solar Panels
+
+Display a realistic 3D model of a solar panel.
+
+Information fields:
+
+- Manufacturer.
+- Model.
+- Rated power.
+- Efficiency.
+- Product warranty.
+
+## Inverters
+
+Display a realistic inverter model.
+
+Information fields:
+
+- Manufacturer.
+- Model.
+- Inverter category.
+- Efficiency.
+- Monitoring features.
+- Warranty.
+
+## Battery Storage
+
+Display a realistic home or commercial battery system.
+
+Information fields:
+
+- Manufacturer.
+- Model.
+- Storage capacity.
+- Backup functionality.
+- Compatibility.
+- Warranty.
+
+All product information must come from actual supplied company data.
+
+Do not fabricate specifications.
+
+## Design direction
+
+Use dark and light product environments.
+
+The visual experience should resemble premium technology product presentation.
+
+Give each product enough whitespace.
+
+Consider a large 3D product on one side and specifications on the other.
+
+Create subtle transitions between products.
+
+Avoid tiny product images inside repetitive cards.
+
+Add CTA:
+
+EXPLORE OUR TECHNOLOGY →
+
+---
+
+# 14. SECTION 06 — FROM ROOFTOP TO POWER
+
+Explain the complete customer journey.
+
+Use a beautiful horizontal process visualization on desktop.
+
+Four stages:
+
+01 — ASSESSMENT
+
+Understand electricity usage, property requirements and installation conditions.
+
+02 — SYSTEM DESIGN
+
+Develop an appropriate solar configuration.
+
+03 — INSTALLATION
+
+Carry out installation, electrical connections and system setup.
+
+04 — ACTIVATION
+
+Commission the system and complete customer handover.
+
+Design features:
+
+- Large step numbers.
+- Thin connecting line.
+- Refined typography.
+- Subtle progress animation.
+- Relevant real photographs or illustrations.
+
+On mobile, change to a vertical timeline.
+
+Do not overcomplicate this section.
+
+---
+
+# 15. SECTION 07 — PROJECT SHOWCASE
+
+This is a critical trust section.
+
+Take inspiration from Vestas and Ørsted.
+
+Show real CITY SOLAR installations.
+
+## Featured project
+
+Create one large featured project area.
+
+Include:
+
+- Project image.
+- Project title.
+- Location.
+- Installation type.
+- Installed capacity.
+- Short description.
+
+Use a large photograph.
+
+Create a sophisticated asymmetrical layout.
+
+## Project gallery
+
+Show additional projects using a carefully curated grid.
+
+Each project should have:
+- Cover photograph.
+- Project name.
+- Category.
+- Location.
+- Capacity, when available.
+
+Clicking a project should open a detailed case-study page.
+
+## Future enhancement
+
+Create an interactive project map.
+
+Visitors should be able to explore installation locations.
+
+Only include real project locations and actual completed installations.
+
+Do not fabricate project photographs or geographical data.
+
+CTA:
+
+EXPLORE ALL PROJECTS →
+
+---
+
+# 16. SECTION 08 — SOLAR SAVINGS CALCULATOR
+
+This is one of the most commercially important website features.
+
+Build a genuinely functional calculator, not a decorative interface.
+
+## Purpose
+
+Help customers estimate whether solar installation could be beneficial for their property.
+
+## Input flow
+
+STEP 1 — PROPERTY TYPE
+
+- Residential.
+- Commercial.
+- Industrial.
+
+STEP 2 — ELECTRICITY USAGE
+
+Allow input through:
+- Monthly electricity bill.
+- Monthly electricity consumption, if known.
+
+Make the distinction clear.
+
+STEP 3 — LOCATION
+
+Accept city or postal code.
+
+STEP 4 — PROPERTY INFORMATION
+
+Allow users to provide:
+- Approximate roof area.
+- Available installation space.
+- Optional property details.
+
+## Results
+
+Display:
+
+- Indicative system capacity.
+- Estimated installation cost.
+- Estimated monthly savings.
+- Estimated annual savings.
+- Estimated payback period.
+
+## IMPORTANT CALCULATION REQUIREMENTS
+
+Do not invent universal assumptions.
+
+Build the calculator around configurable parameters.
+
+Create a dedicated configuration file for:
+- Electricity tariffs.
+- System costs.
+- Panel wattage.
+- System efficiency assumptions.
+- Capacity factors.
+- Maintenance assumptions.
+- Applicable incentives.
+- Grid export assumptions.
+
+Use location-specific assumptions only when actual data is available.
+
+If a parameter is unavailable, tell the user that the result is indicative and request an assessment.
+
+Do not present estimates as guaranteed savings.
+
+Clearly explain:
+"These calculations are indicative. Actual performance and savings depend on electricity tariffs, roof conditions, shading, system configuration and applicable regulations."
+
+## UX
+
+Use a multi-step interface.
+
+Make the progress visible.
+
+Use clear input labels.
+
+Avoid asking for unnecessary information.
+
+Show a professional results dashboard.
+
+Include CTA:
+
+GET MY SOLAR PROPOSAL →
+
+Do not force users to submit contact information before displaying the available estimate.
+
+---
+
+# 17. SECTION 09 — WHY CITY SOLAR?
+
+Create four strong trust pillars.
+
+QUALITY
+
+Focus on equipment quality and installation standards.
+
+EXPERTISE
+
+Focus on technical assessment and system design.
+
+TRANSPARENCY
+
+Focus on understandable proposals and pricing.
+
+SUPPORT
+
+Focus on customer assistance after installation.
+
+Use clean visual compositions.
+
+Support the claims with actual company credentials and processes.
+
+Avoid generic statements such as "We are the best solar company."
+
+---
+
+# 18. SECTION 10 — CUSTOMER EXPERIENCES
+
+Create a premium testimonial section.
+
+Include:
+
+- Customer name.
+- Customer photograph, with permission.
+- Location.
+- Installation category.
+- Customer feedback.
+
+Use actual feedback only.
+
+Do not create AI-generated fictional reviews.
+
+Design:
+
+- Large testimonial typography.
+- Refined image presentation.
+- Subtle carousel interactions.
+- Clear previous and next controls.
+
+Make the experience feel editorial rather than like a generic review plugin.
+
+---
+
+# 19. SECTION 11 — FAQ
+
+Create an accessible accordion component.
+
+Questions:
+
+1. How does rooftop solar work?
+2. How much does solar installation cost?
+3. How much can I save with solar?
+4. Do solar panels work on cloudy days?
+5. What happens during the night?
+6. Do I need battery storage?
+7. How long does installation take?
+8. What maintenance is required?
+9. What warranties are included?
+10. How can I get an installation quotation?
+
+Answers must be accurate.
+
+Where company-specific information is required, use editable placeholders.
+
+---
+
+# 20. SECTION 12 — FINAL CALL TO ACTION
+
+Create a visually memorable closing section.
+
+Dark architectural background.
+
+A cinematic photograph of a premium building with rooftop solar.
+
+Headline:
+
+LET'S POWER SOMETHING BETTER.
+
+Supporting text:
+
+Take the first step towards smarter energy.
+
+Primary button:
+
+GET YOUR SOLAR ASSESSMENT →
+
+Secondary option:
+
+CONTACT OUR TEAM →
+
+The CTA should be highly visible without looking aggressive.
+
+---
+
+# 21. FOOTER
+
+Create a detailed but elegant footer.
+
+Include:
+
+CITY SOLAR logo and brand description.
+
+Navigation columns:
+
+COMPANY
+- About Us.
+- Projects.
+- Contact.
+
+SOLAR SOLUTIONS
+- Residential.
+- Commercial.
+- Industrial, if available.
+
+RESOURCES
+- Solar Technology.
+- Savings Calculator.
+- FAQs.
+
+CONTACT
+- Official phone number.
+- Official email.
+- Office address.
+- Business hours.
+
+Include:
+- Social media links.
+- Privacy Policy.
+- Terms and Conditions.
+- Copyright.
+
+Do not invent contact information.
+
+Store contact details centrally so they can be updated easily.
+
+---
+
+# 22. ADDITIONAL WEBSITE PAGES
+
+Do not stop after building the homepage.
+
+Create the following functional pages.
+
+## A. Residential Solar
+
+Include:
+- Residential solar introduction.
+- 3D or high-quality rooftop visualization.
+- How home solar works.
+- System components.
+- Installation process.
+- Benefits and considerations.
+- Relevant completed projects.
+- Residential enquiry form.
+
+## B. Commercial Solar
+
+Include:
+- Commercial solar introduction.
+- Commercial rooftop visuals.
+- Energy usage considerations.
+- System design.
+- Business installation process.
+- Case studies.
+- Commercial consultation CTA.
+
+## C. Industrial Solar
+
+Only include this service if offered.
+
+Provide:
+- Large-scale solar introduction.
+- Industrial project visuals.
+- Capacity and engineering considerations.
+- Installation case studies.
+- Enquiry form.
+
+## D. Solar Technology
+
+Create individual product categories:
+
+- Solar panels.
+- Inverters.
+- Battery storage.
+- Monitoring systems.
+
+Present real products, images, specifications and warranties.
+
+## E. Projects
+
+Provide:
+- Project gallery.
+- Category filters.
+- Location filters, when supported.
+- Individual project details.
+
+## F. About Us
+
+Include:
+- Company introduction.
+- Mission.
+- Vision.
+- Company history, when provided.
+- Team, if available.
+- Certifications.
+- Company values.
+
+## G. Contact
+
+Create a professional enquiry experience.
+
+Input fields:
+
+- Full name.
+- Phone number.
+- Email.
+- Property type.
+- City.
+- Preferred service.
+- Message.
+
+Include validation and a clear success state.
+
+Do not pretend that a form has been submitted when it is not connected to a working backend.
+
+Create a clean backend integration point for future connection.
+
+---
+
+# 23. 3D AND ANIMATION ENGINEERING
+
+Use Three.js / React Three Fiber strategically.
+
+The website should have two major 3D experiences:
+
+1. Cinematic architectural hero.
+2. Interactive solar energy explanation.
+
+Use additional 3D product models only where they provide genuine value.
+
+## 3D quality standards
+
+- Realistic lighting.
+- Proper material roughness.
+- Accurate architectural proportions.
+- Detailed solar panel geometry.
+- Natural shadows.
+- Controlled reflections.
+- Appropriate camera composition.
+- Optimized geometry.
+- Compressed textures.
+- Efficient draw calls.
+
+Do not use random floating shapes as decoration.
+
+Do not create unnecessary particle backgrounds.
+
+Do not turn the website into an interactive game.
+
+## Animation system
+
+Use GSAP for:
+
+- Hero transitions.
+- Scroll-driven storytelling.
+- Section reveals.
+- Camera movements.
+- Carefully controlled timeline sequences.
+
+Use Framer Motion for:
+
+- Interface transitions.
+- Menus.
+- Buttons.
+- Modal animations.
+- Small component interactions.
+
+Use CSS for simpler hover effects.
+
+Avoid using multiple animation technologies to accomplish the same thing.
+
+## Motion principles
+
+Animation should feel:
+- Controlled.
+- Purposeful.
+- Smooth.
+- Natural.
+- Premium.
+
+Avoid:
+- Excessive bounce.
+- Random movement.
+- Aggressive zoom.
+- Unnecessary parallax.
+- Long entrance animations.
+- Animations that delay access to content.
+
+Every significant animation should have a reason.
+
+---
+
+# 24. IMAGE AND 3D ASSET STRATEGY
+
+Visual asset quality is extremely important.
+
+Do not fill the entire website with generic stock photographs.
+
+Prioritize:
+
+1. High-quality solar installation photographs.
+2. Realistic architectural imagery.
+3. Detailed solar equipment photography.
+4. Professional 3D product models.
+5. Actual completed project images.
+
+Use image assets with suitable permissions.
+
+If suitable assets are unavailable:
+
+- Create original 3D assets.
+- Use appropriately licensed image sources.
+- Use clearly identifiable temporary placeholders.
+
+Never represent stock photography as an actual CITY SOLAR installation.
+
+Maintain consistent image treatment.
+
+Avoid mixing random illustration styles and photography.
+
+---
+
+# 25. RESPONSIVE DESIGN
+
+The site must be designed for:
+
+- Large desktop displays.
+- Standard laptops.
+- Tablets.
+- Mobile phones.
+
+Do not merely shrink the desktop layout.
+
+## Desktop
+
+Use:
+- Large 3D environments.
+- Spacious grids.
+- Cinematic imagery.
+- Scroll-driven interactions.
+- Horizontal visual storytelling.
+
+## Tablet
+
+Use:
+- Simplified scene complexity.
+- Responsive grids.
+- Carefully adjusted typography.
+- Touch-compatible navigation.
+
+## Mobile
+
+Use:
+- Lightweight hero.
+- Optimized imagery.
+- Simplified 3D.
+- Vertical layouts.
+- Touch-friendly controls.
+- Accessible accordion components.
+- Mobile-friendly calculator.
+- Easy-to-use contact forms.
+
+Consider a discreet sticky consultation button on mobile.
+
+Do not let it obstruct content.
+
+---
+
+# 26. PERFORMANCE REQUIREMENTS
+
+Performance is non-negotiable.
+
+The website should remain smooth on ordinary smartphones and mid-range computers.
+
+Implement:
+
+- Lazy loading.
+- Image optimization.
+- WebP or AVIF where appropriate.
+- Texture compression.
+- Code splitting.
+- Dynamic imports for heavy scenes.
+- Proper disposal of Three.js resources.
+- Efficient event listeners.
+- Adaptive rendering quality.
+- Reduced motion support.
+- Responsive image sizes.
+
+The 3D experience must not block access to the website.
+
+Provide a static visual fallback.
+
+Avoid loading every large 3D model immediately.
+
+Load models only when needed.
+
+Avoid unnecessary continuous rendering when scenes are not changing.
+
+Monitor:
+- Largest Contentful Paint.
+- Interaction to Next Paint.
+- Cumulative Layout Shift.
+- JavaScript errors.
+- WebGL performance.
+
+Target strong Core Web Vitals, measured using actual testing rather than assumed.
+
+Do not optimize only for high-end GPUs.
+
+---
+
+# 27. ACCESSIBILITY
+
+Implement:
+
+- Semantic HTML.
+- Proper heading structure.
+- Keyboard navigation.
+- Visible focus states.
+- Accessible forms.
+- Appropriate image alt text.
+- Sufficient colour contrast.
+- Screen-reader-friendly controls.
+- Reduced-motion support.
+
+Every interactive 3D feature must have an alternative way to access the same essential information.
+
+The website should remain usable without a mouse.
+
+---
+
+# 28. SEO AND CONTENT STRUCTURE
+
+Implement:
+
+- Unique page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Proper H1/H2/H3 hierarchy.
+- Open Graph metadata.
+- Descriptive URLs.
+- Sitemap.
+- Robots.txt.
+- Structured data where appropriate.
+- Optimized image descriptions.
+
+Create natural search-oriented content around:
+- Solar panel installation.
+- Residential solar solutions.
+- Commercial solar installations.
+- Solar technology.
+- Solar energy savings.
+
+Do not keyword-stuff the website.
+
+Do not invent business locations or claim service availability in places that have not been confirmed.
+
+---
+
+# 29. CODE ARCHITECTURE
+
+Maintain a clean structure.
+
+Suggested organization:
+
+src/
+  assets/
+  components/
+    navigation/
+    layout/
+    hero/
+    sections/
+    3d/
+    calculator/
+    forms/
+    ui/
+  pages/
+  animations/
+  hooks/
+  services/
+  config/
+  data/
+  styles/
+  utils/
+
+Keep:
+- Business details in configuration.
+- Project content in data files.
+- Product information in structured data.
+- Calculator assumptions in a separate configuration.
+- Animation timelines organized by section.
+- Reusable interface elements in components.
+
+Avoid hardcoding the same information in multiple places.
+
+Use TypeScript types appropriately.
+
+Include error handling.
+
+Keep code maintainable.
+
+---
+
+# 30. FUNCTIONALITY REQUIREMENTS
+
+Every visible interactive element must work.
+
+Test:
+
+- Navigation links.
+- Dropdown menus.
+- Mobile menu.
+- Hero interactions.
+- 3D information panels.
+- Scroll animations.
+- Product selectors.
+- Project filters.
+- Savings calculator.
+- Form validation.
+- Form success and error states.
+- FAQ accordions.
+- CTA buttons.
+- Footer links.
+- Responsive behaviour.
+
+Do not leave decorative buttons that do nothing.
+
+Where a feature requires external credentials or backend infrastructure, create a properly structured integration point and clearly identify the remaining configuration.
+
+Do not expose API keys in frontend code.
+
+---
+
+# 31. DESIGN QUALITY CONTROL
+
+This is extremely important.
+
+Before considering a section complete, evaluate it from the perspective of an experienced creative director.
+
+Ask:
+
+1. Does this section look premium?
+2. Does it have a clear visual hierarchy?
+3. Is the spacing intentional?
+4. Does the typography feel balanced?
+5. Is the imagery high quality?
+6. Does the section communicate something meaningful?
+7. Is the animation necessary?
+8. Does it work on mobile?
+9. Does it maintain visual consistency?
+10. Does it contribute to customer conversion?
+
+If the section looks generic, redesign it.
+
+Do not accept the first generated version.
+
+Avoid common AI-generated website patterns:
+
+- Repetitive card grids.
+- Random gradients.
+- Oversized rounded boxes everywhere.
+- Generic AI copy.
+- Excessive shadows.
+- Unnecessary floating badges.
+- Decorative icons everywhere.
+- Identical layouts repeated across sections.
+- Too many competing CTAs.
+- Unnatural animation.
+
+The website must look intentionally art-directed.
+
+---
+
+# 32. IMPLEMENTATION WORKFLOW
+
+Follow this sequence.
+
+## Phase 1 — Research and planning
+
+Inspect the repository.
+
+Identify existing constraints.
+
+Establish the design system.
+
+Create a section-by-section implementation plan.
+
+Identify required image and 3D assets.
+
+## Phase 2 — Design foundation
+
+Implement:
+
+- Typography.
+- Colour tokens.
+- Spacing.
+- Navigation.
+- Buttons.
+- Layout containers.
+- Responsive grid.
+- Reusable components.
+
+## Phase 3 — Hero and signature experiences
+
+Build:
+
+- Cinematic 3D hero.
+- Interactive solar energy visualization.
+- Scroll-driven transitions.
+
+Ensure these experiences work properly before moving forward.
+
+## Phase 4 — Homepage
+
+Implement all homepage sections in the specified order.
+
+Maintain visual consistency.
+
+## Phase 5 — Supporting pages
+
+Implement the service, technology, project, about and contact pages.
+
+## Phase 6 — Functionality
+
+Implement:
+
+- Savings calculator.
+- Forms.
+- Navigation.
+- Project filtering.
+- Interactive components.
+
+## Phase 7 — Responsive optimization
+
+Test different viewport dimensions.
+
+Adjust layout, typography, interaction and 3D complexity.
+
+## Phase 8 — Quality assurance
+
+Run the production build.
+
+Check browser console errors.
+
+Test all routes.
+
+Test all links and forms.
+
+Verify 3D fallback behaviour.
+
+Fix layout and animation issues.
+
+Revisit any section that does not meet the design standard.
+
+---
+
+# 33. FINAL ACCEPTANCE CRITERIA
+
+The project is not complete until all of the following conditions are met.
+
+### Visual quality
+
+- The brand feels premium.
+- The website has a distinctive identity.
+- The 3D hero is visually impressive.
+- The sections have thoughtful compositions.
+- Typography is consistent.
+- Images are high quality.
+- There is no generic template appearance.
+
+### Experience
+
+- Navigation works.
+- Every section has a purpose.
+- Scroll interactions are smooth.
+- 3D interactions work.
+- Mobile experience is properly designed.
+- Reduced-motion behaviour works.
+
+### Business functionality
+
+- Visitors can explore services.
+- Visitors can understand solar technology.
+- Visitors can view projects.
+- Visitors can estimate potential savings.
+- Visitors can submit enquiries when the backend is configured.
+- Contact information is clear.
+
+### Technical quality
+
+- No critical console errors.
+- No broken routes.
+- No broken links.
+- Production build succeeds.
+- No exposed secrets.
+- No unnecessary dependencies.
+- No major avoidable performance problems.
+
+---
+
+# 34. FINAL CREATIVE DIRECTION
+
+Remember the central concept:
+
+CITY SOLAR should feel like a premium energy technology company.
+
+The opening should communicate innovation.
+
+The interactive experience should communicate technical expertise.
+
+The product sections should communicate quality.
+
+The projects should communicate credibility.
+
+The calculator should communicate financial value.
+
+The final CTA should convert interest into an actual enquiry.
+
+The design should feel like a carefully art-directed combination of:
+
+TESLA × ØRSTED × FLUENCE × NAKED ENERGY × PACIFIC ENERGY.
+
+But the final result must have its own original identity.
+
+Do not blindly copy references.
+
+Do not sacrifice usability for animation.
+
+Do not sacrifice performance for 3D.
+
+Do not sacrifice clarity for aesthetics.
+
+Do not invent company information.
+
+Do not leave unfinished sections.
+
+MOST IMPORTANTLY:
+
+I want an exceptionally thoughtful, polished and cohesive website.
+
+I would rather have ten outstanding sections than twenty mediocre ones.
+
+Every visual element, interaction, animation, transition and content block must have a clear purpose.
+
+Build the complete website, run it, inspect it visually and refine it until it meets the quality expected of a premium international energy technology brand.
+
+Do not stop at a design proposal, wireframe or homepage mockup. Implement the actual working website.
+
+Your final deliverable must be a complete, responsive and production-ready CITY SOLAR website.

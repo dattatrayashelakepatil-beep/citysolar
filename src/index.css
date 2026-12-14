@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #101412;
+  --color-ivory: #F5F4EF;
+  --color-amber-solar: #E9A943;
+  --color-graphite: #252A27;
+  --color-sage-muted: #829186;
+  --color-soft-white: #FFFFFF;
+  --color-grey-muted: #A6ACA7;
+
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F4EF;
+    color: #101412;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E9A943;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums-strict {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Optical compensation for light typography on obsidian backgrounds */
+.surface-obsidian {
+  background-color: #101412;
+  color: #F5F4EF;
+  letter-spacing: 0.008em;
+}
+
+.surface-ivory {
+  background-color: #F5F4EF;
+  color: #101412;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

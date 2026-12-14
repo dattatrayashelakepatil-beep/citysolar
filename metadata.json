@@ -1,0 +1,6 @@
+{
+  "name": "CITY SOLAR",
+  "description": "A new perspective on energy. Architectural solar installation, battery storage, and modern energy solutions for residential, commercial, and industrial properties.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
