@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SOLAR_FLOW_STAGES } from '../../data/solarFlow';
 import { SolarEnergyFlowScene } from '../3d/SolarEnergyFlowScene';
+import { SixStageVideoScrub } from '../video/SixStageVideoScrub';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -11,6 +12,7 @@ export function HowSolarWorksSection() {
   const [activeStage, setActiveStage] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [manualOverride, setManualOverride] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const reducedMotion = useReducedMotion();
 
@@ -40,6 +42,8 @@ export function HowSolarWorksSection() {
   }, [reducedMotion, manualOverride]);
 
   const currentStage = SOLAR_FLOW_STAGES[activeStage] ?? SOLAR_FLOW_STAGES[0];
+
+  const handleVideoUnavailable = () => setVideoFailed(true);
 
   const handleSelectStage = (idx: number) => {
     setManualOverride(true);
@@ -97,11 +101,18 @@ export function HowSolarWorksSection() {
           {/* 3D Interactive Diorama */}
           <div className="flex flex-col lg:col-span-7">
             <div className="min-h-[420px] flex-1 lg:min-h-[540px]">
-              <SolarEnergyFlowScene
-                activeStage={activeStage}
-                scrollProgress={scrollProgress}
-                onSelectStage={handleSelectStage}
-              />
+              {!reducedMotion && !videoFailed ? (
+                <SixStageVideoScrub
+                  scrollProgress={scrollProgress}
+                  onUnavailable={handleVideoUnavailable}
+                />
+              ) : (
+                <SolarEnergyFlowScene
+                  activeStage={activeStage}
+                  scrollProgress={scrollProgress}
+                  onSelectStage={handleSelectStage}
+                />
+              )}
             </div>
 
             {/* Active Stage Readout Strip */}
